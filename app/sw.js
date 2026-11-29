@@ -1,5 +1,5 @@
 // ROUA service worker: offline shell + web push (payload-less push, content fetched from the API)
-const CACHE="zwicky-shell-v1",SHELL=["./","site-admin.js","assets/logo.png","assets/icon-192.png"];
+const CACHE="roua-shell-v2",SHELL=["./","site-admin.js","assets/logo.png","assets/icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!="GET"||u.pathname.includes("/api/"))return;

@@ -9,7 +9,7 @@ export const KINDS = ["work", "series", "episode", "package", "member", "reel"];
 export const FILTERS = { ads: "إعلانات", series: "سلاسل", shorts: "قصص قصيرة", motion: "موشن جرافيك" };
 export const FONTS = { "": "الافتراضي", "Cairo": "Cairo", "Tajawal": "Tajawal", "Almarai": "Almarai", "Noto Sans Arabic": "Noto Sans Arabic", "IBM Plex Sans Arabic": "IBM Plex Sans Arabic", "Readex Pro": "Readex Pro" };
 const BUILTIN = ["desk", "drama", "falcon", "grandma", "headphones", "hero", "kids", "product", "scifi"].map(n => `assets/img/${n}.jpg`);
-export const THEME_DEFAULT = { bg: "#FBF7EE", ink: "#053D28", accent: "#085436", dark: "#03301F", card: "#ffffff", font: "" };
+export const THEME_DEFAULT = { bg: "#FBF7EE", ink: "#15120c", accent: "#1e1a10", dark: "#0b0b0b", card: "#ffffff", font: "" };
 const LINKS = ["youtube", "facebook", "instagram", "tiktok", "linkedin", "whatsapp", "phone", "email"];
 export const SECTORS = [["realestate", "عقارات"], ["hotels", "فنادق"], ["ads", "إعلانات"], ["clinics", "عيادات وتجميل"], ["food", "مطاعم"], ["retail", "تجزئة"], ["gyms", "جيمات"], ["edu", "تعليم"]];
 export const catsOf = site => {

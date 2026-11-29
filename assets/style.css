@@ -7,14 +7,14 @@
    التصميم مطابق للوحات التصور: خلفية دافئة، نص بني، لمسة أخضر مائي */
 :root{
   --bg:#FBF7EE;
-  --ink:#053D28;
-  --muted:#5E7A70;
-  --faint:#8FA79E;
-  --accent:#085436;
-  --accent-dark:#053D28;
-  --accent-soft:#E5F2EC;
-  --dark:#03301F;
-  --dark-2:#02241A;
+  --ink:#15120c;
+  --muted:#6b6455;
+  --faint:#9a9280;
+  --accent:#AE6E1E;
+  --accent-dark:#15120c;
+  --accent-soft:#F6EBCF;
+  --dark:#0b0b0b;
+  --dark-2:#0a0a0a;
   --card:#ffffff;
   --line:#E4DDCB;
   --radius:12px;
@@ -106,14 +106,14 @@ button{font-family:inherit;cursor:pointer}
 /* الهيرو */
 .hero{
   position:relative;
-  background:var(--dark-2) url('img/drama.jpg') 62% 18%/cover no-repeat;
+  background:var(--dark-2) url('img/hero-bg-m.jpg') 50% 50%/cover no-repeat;
   color:#fff;
   overflow:hidden;
   display:flex;align-items:flex-end;min-height:610px;
 }
 .hero::before{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(3,36,26,.90) 8%,rgba(3,36,26,.32) 52%,rgba(3,36,26,.14) 100%);
+  background:linear-gradient(0deg,rgba(10,10,10,.90) 8%,rgba(10,10,10,.32) 52%,rgba(10,10,10,.14) 100%);
 }
 .hero .wrap{position:relative;padding:26px 20px 30px;width:100%}
 .tag{
@@ -171,9 +171,9 @@ button{font-family:inherit;cursor:pointer}
   background:#ffffffe0;color:var(--ink);
   font-size:11px;font-weight:700;padding:3px 10px;border-radius:5px;
 }
-.t1{background:linear-gradient(135deg,#2b4a47,#085436)}
+.t1{background:linear-gradient(135deg,#2b4a47,#1e1a10)}
 .t2{background:linear-gradient(135deg,#7a4b3a,#F4B749)}
-.t3{background:linear-gradient(135deg,#03301F,#4a7d78)}
+.t3{background:linear-gradient(135deg,#0b0b0b,#4a7d78)}
 .t4{background:linear-gradient(135deg,#5b5f7a,#a8aecf)}
 .t5{background:linear-gradient(135deg,#6e5230,#cfa15e)}
 .t6{background:linear-gradient(135deg,#3f5a44,#8fb98a)}
@@ -212,7 +212,7 @@ button{font-family:inherit;cursor:pointer}
 /* الاشتراك */
 .subscribe{
   background:var(--accent-soft);
-  border:1px solid #CFE5DB;
+  border:1px solid #E8DEC6;
   border-radius:16px;
   padding:26px 22px;
 }
@@ -331,7 +331,7 @@ button{font-family:inherit;cursor:pointer}
   font-size:16px;font-family:inherit;color:var(--ink);
 }
 .field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #08543655;border-color:var(--accent)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #1e1a1055;border-color:var(--accent)}
 .side-card{
   background:#fff;border:1px solid var(--line);border-radius:14px;
   padding:20px;margin-bottom:16px;
@@ -377,7 +377,7 @@ button{font-family:inherit;cursor:pointer}
 .site-footer a:hover{color:#FEF6B5}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .site-footer .socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #F4B74966;border-radius:12px;color:#F4B749;background:transparent;transition:background .15s,color .15s}
-.site-footer .socials a:hover,.site-footer .socials a:focus-visible{background:#F4B749;color:#03301F;border-color:#F4B749}
+.site-footer .socials a:hover,.site-footer .socials a:focus-visible{background:#F4B749;color:#0b0b0b;border-color:#F4B749}
 @media(max-width:480px){.socials{gap:6px}.site-footer .socials a{width:42px;height:42px;border-radius:11px}}
 @media (max-width:699px){.footer-grid{grid-template-columns:1fr;gap:16px}.footer-grid>div:not(:first-child){display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}.footer-grid>div:not(:first-child) h4{flex:0 0 100%;margin-bottom:2px}.site-footer .footer-grid>div:not(:first-child) a{display:inline-block;padding:8px 0}}
 .footer-bottom{
@@ -388,9 +388,9 @@ button{font-family:inherit;cursor:pointer}
 /* تابلت وديسكتوب */
 @media (min-width:700px){
   .hero{background:var(--dark-2) url('img/hero.jpg') center 38%/cover no-repeat;display:block;min-height:0}
-  .hero::before{background:linear-gradient(270deg,rgba(3,36,26,.93) 0%,rgba(3,36,26,.55) 55%,rgba(3,36,26,.18) 100%),radial-gradient(600px 300px at 85% 15%,#08543626,transparent 65%)}
+  .hero::before{background:linear-gradient(270deg,rgba(10,10,10,.93) 0%,rgba(10,10,10,.55) 55%,rgba(10,10,10,.18) 100%),radial-gradient(600px 300px at 85% 15%,#1e1a1026,transparent 65%)}
   .hero .wrap{padding:76px 20px 64px;width:auto}
-  .hero .tag{background:#ffffff1d;color:#CFE5DB;border-radius:5px;backdrop-filter:none}
+  .hero .tag{background:#ffffff1d;color:#E8DEC6;border-radius:5px;backdrop-filter:none}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
   .hero-actions .btn{padding:11px 24px}
   .hero-stats{display:flex}
@@ -472,16 +472,29 @@ img.logo-mark{width:36px;height:36px;object-fit:contain;border:0;flex-shrink:0}
 }
 
 /* ROUA identity */
-:root{--gold:#F4B749;--aqua:#8EDBC9}
+:root{--gold:#F4B749;--aqua:#F4B749}
 .logo-lockup{height:40px;width:auto;display:block}
 .logo .logo-lockup{margin:0}
 .footer-brand img.logo-lockup{width:auto;height:auto;max-width:280px;max-height:84px}
 h1,h2,h3,h4,.btn,.logo-text b{font-weight:700}
-.site-footer a.foot-cta{display:inline-block;background:#F4B749;color:#03301F;font-weight:700;padding:9px 20px;border-radius:999px;border:0}
-.site-footer a.foot-cta:hover{background:#FEF6B5;color:#03301F}
+.site-footer a.foot-cta{display:inline-block;background:#F4B749;color:#0b0b0b;font-weight:700;padding:9px 20px;border-radius:999px;border:0}
+.site-footer a.foot-cta:hover{background:#FEF6B5;color:#0b0b0b}
 @media(max-width:699px){.footer-grid>div:not(:first-child) .socials{flex:0 0 100%;margin-top:8px}}
 @media(max-width:699px){.site-footer .footer-grid>div:not(:first-child) .socials a{display:inline-flex;padding:0;width:42px;height:42px}.site-footer .footer-grid>div:not(:first-child) a.foot-cta{padding:9px 22px}.footer-grid>div:not(:first-child) .socials{flex-wrap:nowrap}}
 .site-footer a.foot-ico{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid #F4B74966;border-radius:11px;color:#F4B749}
-.site-footer a.foot-ico:hover{background:#F4B749;color:#03301F}
+.site-footer a.foot-ico:hover{background:#F4B749;color:#0b0b0b}
 .site-footer a.foot-call{display:inline-block;padding:9px 22px;border:1px solid #F4B749;border-radius:999px;color:#F4B749;font-weight:700}
 @media(max-width:699px){.site-footer .footer-grid>div:not(:first-child) a.foot-ico{display:inline-flex;padding:0}.site-footer .footer-grid>div:not(:first-child) a.foot-call{padding:9px 22px}}
+
+/* ROUA black and gold identity: header, menus, bottom bar */
+.site-header{background:#0b0b0b;border-bottom:1px solid rgba(244,183,73,.35)}
+.nav-links{color:#d9cfb6}
+.nav-links a:hover,.nav-links a.active{color:#F4B749;border-bottom-color:#F4B749}
+.menu-btn{color:#F4B749;background:transparent;border-color:rgba(244,183,73,.5)}
+.mobile-menu{background:#0b0b0b;border-top:1px solid rgba(244,183,73,.3)}
+.mobile-menu a{color:#EFE6CE;border-bottom-color:rgba(244,183,73,.15)}
+.team-login{border-color:rgba(244,183,73,.7);color:#F4B749}
+.team-login:hover{background:#F4B749;color:#0b0b0b}
+.mobile-menu a.team-login-m{color:#F4B749}
+.nav-cta.btn.primary{background:linear-gradient(120deg,#F4B749,#FEF6B5 50%,#F4B749);border-color:#F4B749;color:#0b0b0b}
+@media(max-width:899px){.bottom-nav{background:#0b0b0bf5;border-top:1px solid rgba(244,183,73,.35)}.bottom-nav a{color:#a79d85}.bottom-nav a.on{color:#F4B749}.bottom-nav a.on svg{stroke:#F4B749}}
