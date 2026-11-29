@@ -21,7 +21,7 @@
   if (bigEl && !bigEl.querySelector('.sw')) bigEl.innerHTML = bigEl.textContent.trim().split(/\s+/).map(function (w) { return '<span class="sw">' + w + '</span>'; }).join(' ');
 
   /* reveal targets, staggered inside each parent */
-  var sel = '.lp-head, .lp-card, .lp-steps li, .lp-why > div, .lp-points li, .lp-alt .section-title, .work, .lp-cta .wrap > *, .lp-pills li';
+  var sel = '.lp-head, .lp-card, .lp-tl li, .lp-why > div, .lp-points li, .lp-alt .section-title, .work, .lp-cta .wrap > *, .lp-pills li';
   var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }) : null;
@@ -40,7 +40,7 @@
 
   /* scroll: progress bar, header state, hero parallax, steps line */
   var bar = document.querySelector('.lp-progress i'), hdr = document.querySelector('.site-header'),
-      stage = document.querySelector('.lp-stage'), pin = document.querySelector('.lp-pin'), big = document.querySelector('.lp-big'), steps = document.querySelector('.lp-steps'), tick = false;
+      stage = document.querySelector('.lp-stage'), pin = document.querySelector('.lp-pin'), big = document.querySelector('.lp-big'), steps = document.querySelector('.lp-tl'), tick = false;
   function frame() {
     tick = false;
     var y = window.pageYOffset, h = document.documentElement.scrollHeight - window.innerHeight;
