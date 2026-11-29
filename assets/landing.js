@@ -91,3 +91,13 @@
     });
   }
 })();
+
+/* portfolio: tap a card to play its video in place */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.lp-vid'); if (!a) return;
+  e.preventDefault();
+  var th = a.querySelector('.thumb'); if (!th || th.querySelector('video')) return;
+  var v = document.createElement('video'); v.src = a.getAttribute('data-video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.className = 'lp-playing';
+  th.appendChild(v);
+  th.classList.add('is-playing');
+});
