@@ -85,6 +85,7 @@ export function cleanLines(list) {
 /* One-time seed of the Packages page content (replaces the three untouched placeholder packages). */
 export async function ensurePackages(sql, site) {
   await ensureTeamClean(sql);
+  await ensureZikola(sql);
   if (Array.isArray(site.package_lines)) return site;
   const got = await sql`insert into settings(k,v) values('pk_seed','1') on conflict (k) do nothing returning k`;
   if (!got.length) return await getSite(sql);
@@ -104,6 +105,21 @@ async function ensureTeamClean(sql) {
   if (!got.length) return;
   try { await sql`update site_items set sub='', extra = coalesce(extra,'{}'::jsonb) || '{"role":""}'::jsonb where kind='member' and extra->>'role' in ('مخرج ومدير إبداعي','كاتب سيناريو ومحتوى','مهندس ذكاء اصطناعي','منتج ومدير مشاريع')`; }
   catch (e) { await sql`delete from settings where k='team_clean'`; throw e; }
+}
+
+// One-time: replace the two demo series with the real series "أرض زيكولا" (banner assets/img/zikola.jpg). Episode 1 video is added later from admin.
+const DEMO_SERIES = ["سلسلة تعليم الأطفال", "سلسلة درامية قصيرة"];
+async function ensureZikola(sql) {
+  const got = await sql`insert into settings(k,v) values('zikola_seed','1') on conflict (k) do nothing returning k`;
+  if (!got.length) return;
+  try {
+    const old = await sql`select id from site_items where kind='series' and title = any(${DEMO_SERIES})`;
+    for (const r of old) await sql`delete from site_items where kind='episode' and extra->>'series'=${r.id}`;
+    await sql`delete from site_items where kind='series' and title = any(${DEMO_SERIES})`;
+    const [sr] = await sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position,published) values('series','أرض زيكولا','مستوحاة من رواية أرض زيكولا للكاتب عمرو عبد الحميد','سلسلة','assets/img/zikola.jpg','','{}',1,true) returning id`;
+    for (const [n, t] of [[1, "الحلقة الأولى: الرفض"], [2, "الحلقة الثانية: السر المدفون"]])
+      await sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position,published) values('episode',${t},'','','','',${JSON.stringify({ series: sr.id })},${n},true)`;
+  } catch (e) { await sql`delete from settings where k='zikola_seed'`; throw e; }
 }
 
 async function cleanItem(sql, b, old, site) {

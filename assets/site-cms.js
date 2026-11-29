@@ -115,7 +115,7 @@
       if (lim) list = list.slice(0, lim);
       var keep = box.hasAttribute('data-cms-append'); if (!keep) box.textContent = '';
       if (keep && !list.length) { buildTabs(box, list); return; }
-      if (!list.length) { box.appendChild(el('p', 'empty-msg', 'قريبًا… بنجهّز المحتوى.')); var tb = $('.tabs'); if (tb && (kind === 'work' || kind === 'reel')) tb.style.display = 'none'; return; }
+      if (!list.length) { box.appendChild(el('p', 'empty-msg', 'لا يوجد محتوى هنا حاليًا.')); var tb = $('.tabs'); if (tb && (kind === 'work' || kind === 'reel')) tb.style.display = 'none'; return; }
       list.forEach(function (it, n) { box.appendChild(kind === 'reel' ? reelCard(it, list.filter(function (r) { return r.yt; }), list.filter(function (r) { return r.yt; }).indexOf(it)) : kind === 'package' ? packageCard(it) : kind === 'member' ? memberCard(it) : workCard(it, box.getAttribute('data-card') === 'story')); });
       if (kind === 'work' || kind === 'reel') buildTabs(box, list);
     });
@@ -174,7 +174,7 @@
     if (player && cover) {
       var im = $('img', cover), src = img(cur.image) || img(series.image) || ytThumb(cur.yt); if (im) { if (src) im.src = src; }
       if (cur.yt) player.setAttribute('data-yt', cur.yt);
-      else { var c2 = cover.cloneNode(true); cover.parentNode.replaceChild(c2, cover); var pl = $('.play', c2); if (pl) pl.textContent = ''; c2.appendChild(el('span', 'soon', 'الفيديو هيتنزل قريبًا')); c2.style.cursor = 'default'; c2.querySelector('.soon').style.cssText = 'position:absolute;inset:auto 0 18px 0;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 6px #000a'; }
+      else { var c2 = cover.cloneNode(true); cover.parentNode.replaceChild(c2, cover); var pl = $('.play', c2); if (pl) pl.textContent = ''; c2.style.cursor = 'default'; }
     }
     var isWork = series.kind === 'work';
     if (isWork) {

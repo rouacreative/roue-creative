@@ -88,3 +88,6 @@ body.brand{background:#FBF7EE}
 .pk-grid.n1{max-width:440px}
 
 .member .role:empty,.member p:empty{display:none}
+
+[data-cms-list="series"] .play{display:none}
+.player .cover .play:empty{display:none}
