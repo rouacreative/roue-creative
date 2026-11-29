@@ -121,6 +121,42 @@
     });
   }
 
+  /* ---- صفحة الباقات: تبويبات خطوط الخدمة والباقات من لوحة الإدارة ---- */
+  function renderPackagesPage() {
+    var root = $('.pk-wrap'); if (!root || !SITE.package_lines || !SITE.package_lines.length) return;
+    var pk = ITEMS.filter(function (i) { return i.kind === 'package'; });
+    var lines = SITE.package_lines.map(function (l) { return { l: l, p: pk.filter(function (i) { return (i.extra || {}).line === l.id; }) }; });
+    var orphan = pk.filter(function (i) { return !SITE.package_lines.some(function (l) { return l.id === (i.extra || {}).line; }); });
+    if (orphan.length) lines.push({ l: { id: 'other', name: 'باقات أخرى', title: 'باقات أخرى', intro: '', chips: [], steps: [], notes: [] }, p: orphan });
+    lines = lines.filter(function (x) { return x.p.length; });
+    if (!lines.length) return;
+    var cur = (location.hash || '').slice(1); if (!lines.some(function (x) { return x.l.id === cur; })) cur = lines[0].l.id;
+    root.textContent = '';
+    var tabs = el('div', 'tabs pk-tabs'); tabs.setAttribute('role', 'tablist'); root.appendChild(tabs);
+    lines.forEach(function (x) {
+      var b = el('button', 'tab' + (x.l.id === cur ? ' active' : ''), x.l.name); b.type = 'button'; b.setAttribute('data-pk', x.l.id); tabs.appendChild(b);
+      var sec = el('section', 'pk-panel' + (x.l.id === cur ? ' on' : '')); sec.id = 'pk-' + x.l.id; sec.setAttribute('data-pk-panel', x.l.id);
+      var hd = el('div', 'pk-head'); if (x.l.title) hd.appendChild(el('h2', null, x.l.title)); if (x.l.intro) hd.appendChild(el('p', null, x.l.intro)); sec.appendChild(hd);
+      var grid = el('div', 'pk-grid n' + Math.min(x.p.length, 4));
+      x.p.forEach(function (it) {
+        var e = it.extra || {}, a = el('article', 'pk' + (e.featured ? ' pk-featured' : ''));
+        if (e.featured && e.badge) a.appendChild(el('span', 'pk-badge', e.badge));
+        a.appendChild(el('h3', null, it.title)); if (it.sub) a.appendChild(el('p', 'pk-d', it.sub));
+        if (e.price) { var pr = el('div', 'pk-price'); pr.appendChild(el('b', null, e.price)); if (e.unit) pr.appendChild(el('span', null, e.unit)); a.appendChild(pr); }
+        else if (e.unit) { var pa = el('div', 'pk-price pk-ask'); pa.appendChild(el('span', null, e.unit)); a.appendChild(pa); }
+        var ul = el('ul'); (e.features || []).forEach(function (f) { ul.appendChild(el('li', null, f)); }); a.appendChild(ul);
+        var q = x.l.name + ' - ' + it.title + (e.price ? ' (' + e.price + (e.unit ? ' ' + e.unit : '') + ')' : '');
+        var bt = el('a', 'btn primary block', 'اطلب هذه الباقة'); bt.href = 'request.html?pkg=' + encodeURIComponent(q); a.appendChild(bt);
+        grid.appendChild(a);
+      });
+      sec.appendChild(grid);
+      if ((x.l.chips || []).length) { var ch = el('div', 'pk-chips'); ch.appendChild(el('h4', null, x.l.chips_t || 'مناسب لـ')); var cd = el('div'); x.l.chips.forEach(function (c) { cd.appendChild(el('span', null, c)); }); ch.appendChild(cd); sec.appendChild(ch); }
+      if ((x.l.steps || []).length) { var st = el('div', 'pk-steps'); st.appendChild(el('h4', null, 'مراحل تنفيذ المشروع')); var ol = el('ol'); x.l.steps.forEach(function (t, n) { var li = el('li'); li.appendChild(el('b', null, String(n + 1))); li.appendChild(el('span', null, t)); ol.appendChild(li); }); st.appendChild(ol); sec.appendChild(st); }
+      if ((x.l.notes || []).length) { var nt = el('div', 'pk-note'); nt.appendChild(el('h4', null, 'ملاحظات مهمة')); var nu = el('ul'); x.l.notes.forEach(function (t) { nu.appendChild(el('li', null, t)); }); nt.appendChild(nu); sec.appendChild(nt); }
+      root.appendChild(sec);
+    });
+  }
+
   /* ---- صفحة المشاهدة ---- */
   function renderWatch() {
     var q = new URLSearchParams(location.search), id = q.get('id'), epId = q.get('ep'); if (!id) return;
@@ -200,7 +236,7 @@
     var logo = img(I.logo);
     if (logo) { $$('img.logo-mark,.footer-brand img,.logo img').forEach(function (i) { i.src = logo; }); $$('link[rel=icon],link[rel=apple-touch-icon]').forEach(function (l) { l.href = logo; }); }
     $$('[data-demo-only]').forEach(function (e) { e.style.display = SITE.hide_demo ? 'none' : ''; });
-    renderLists(); renderWatch(); liveForms();
+    renderLists(); renderPackagesPage(); renderWatch(); liveForms();
   }
   function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
   fetch('/api/site', { credentials: 'omit', cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {

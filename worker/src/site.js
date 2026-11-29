@@ -1,5 +1,6 @@
 // Public-site content (CMS) for Zwicky: theme, texts, images, works, series, packages, team, inbox.
 import DEF from "./defaults.js";
+import PKSEED from "./packages-seed.js";
 
 const json = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", ...h } });
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -42,7 +43,8 @@ const pubItem = i => ({ id: i.id, kind: i.kind, title: i.title, sub: i.sub, cat:
 
 export async function handlePublic(req, url, p, sql, body, env, notifyAdmins) {
   if (p === "/api/site" && req.method === "GET") {
-    const [site, items] = await Promise.all([getSite(sql), sql`select id,kind,title,sub,cat,image,yt,extra from site_items where published order by position,created_at`]);
+    const site0 = await ensurePackages(sql, await getSite(sql));
+    const [site, items] = await Promise.all([Promise.resolve(site0), sql`select id,kind,title,sub,cat,image,yt,extra from site_items where published order by position,created_at`]);
     return json({ site: { ...site, categories: catsOf(site) }, items }, 200, { "cache-control": "no-cache" });
   }
   if (p.startsWith("/api/media/") && req.method === "GET") {
@@ -68,6 +70,33 @@ export async function handlePublic(req, url, p, sql, body, env, notifyAdmins) {
   return null;
 }
 
+const strs = (a, n, len) => (Array.isArray(a) ? a : String(a || "").split("\n")).map(x => clip(x, len)).filter(Boolean).slice(0, n);
+export function cleanLines(list) {
+  const seen = new Set(), out = [];
+  for (const l of (Array.isArray(list) ? list : []).slice(0, 12)) {
+    const name = clip(l?.name, 40); if (!name) continue;
+    let id = /^[a-z0-9]{1,12}$/.test(l?.id || "") ? l.id : "l" + Math.random().toString(36).slice(2, 8);
+    while (seen.has(id)) id = "l" + Math.random().toString(36).slice(2, 8);
+    seen.add(id);
+    out.push({ id, name, title: clip(l.title, 160), intro: clip(l.intro, 600), chips_t: clip(l.chips_t, 60), chips: strs(l.chips, 14, 80), steps: strs(l.steps, 10, 100), notes: strs(l.notes, 10, 240) });
+  }
+  return out;
+}
+/* One-time seed of the Packages page content (replaces the three untouched placeholder packages). */
+export async function ensurePackages(sql, site) {
+  if (Array.isArray(site.package_lines)) return site;
+  const got = await sql`insert into settings(k,v) values('pk_seed','1') on conflict (k) do nothing returning k`;
+  if (!got.length) return await getSite(sql);
+  try {
+    const lines = cleanLines(PKSEED.lines);
+    await sql`delete from site_items where kind='package' and coalesce(extra->>'line','')=''`;
+    await sql.transaction(PKSEED.packages.map((r, n) => sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position) values('package',${r.title},${r.sub || ""},'','','',${JSON.stringify({ line: r.line, price: r.price, unit: r.unit, badge: "", featured: false, features: r.features })},${n + 1})`));
+    const s = await getSite(sql); s.package_lines = lines; s.managed = { ...(s.managed || {}), package: true };
+    await saveSite(sql, s);
+    return s;
+  } catch (e) { await sql`delete from settings where k='pk_seed'`; throw e; }
+}
+
 async function cleanItem(sql, b, old, site) {
   const kind = old?.kind || b.kind;
   if (!KINDS.includes(kind)) return { error: "bad_kind" };
@@ -79,8 +108,8 @@ async function cleanItem(sql, b, old, site) {
   if (kind === "work") o.extra = { filter: okCat(b.filter), desc: clip(b.desc, 1500), client: clip(b.client, 80), year: clip(b.year, 10), services: clip(b.services, 160) };
   if (kind === "reel") o.extra = { filter: okCat(b.filter) };
   if (kind === "package") {
-    o.extra = { price: clip(b.price, 60), unit: clip(b.unit, 80), badge: clip(b.badge, 30), featured: !!b.featured,
-      features: (Array.isArray(b.features) ? b.features : String(b.features || "").split("\n")).map(x => clip(x, 120)).filter(Boolean).slice(0, 10) };
+    const okLine = id => (site.package_lines || []).some(l => l.id === id) ? id : "";
+    o.extra = { line: okLine(String(b.line ?? old?.extra?.line ?? "")), price: clip(b.price, 60), unit: clip(b.unit, 80), badge: clip(b.badge, 30), featured: !!b.featured, features: strs(b.features, 15, 160) };
   }
   if (kind === "member") o.extra = { role: clip(b.role, 60) };
   if (kind === "episode") {
@@ -101,7 +130,7 @@ const sniff = bin => {
 
 export async function handleAdmin(req, url, p, sql, body, env) {
   if (p === "/api/admin/site" && req.method === "GET") {
-    const [site, items, media, inbox] = await Promise.all([getSite(sql),
+    const [site, items, media, inbox] = await Promise.all([ensurePackages(sql, await getSite(sql)),
       sql`select id,kind,title,sub,cat,image,yt,extra,published from site_items order by position,created_at`,
       sql`select id,name,mime,size from media order by created_at desc limit 100`,
       sql`select id,kind,data,handled,created_at::text created_at from inbox order by handled, created_at desc limit 100`]);
@@ -131,6 +160,12 @@ export async function handleAdmin(req, url, p, sql, body, env) {
       s.categories = out;
       await sql`update site_items set extra = extra || '{"filter":""}'::jsonb where kind in ('work','reel') and not (coalesce(extra->>'filter','') = any(${out.map(c => c.id)}))`;
     }
+    if (Array.isArray(body.package_lines)) {
+      const lines = cleanLines(body.package_lines);
+      if (!lines.length) return json({ error: "bad_input" }, 400);
+      s.package_lines = lines;
+      await sql`update site_items set extra = extra || '{"line":""}'::jsonb where kind='package' and not (coalesce(extra->>'line','') = any(${lines.map(l => l.id)}))`;
+    }
     if (typeof body.hide_demo === "boolean") s.hide_demo = body.hide_demo;
     await saveSite(sql, s);
     return json({ ok: 1 });
@@ -152,7 +187,12 @@ export async function handleAdmin(req, url, p, sql, body, env) {
   if (p === "/api/admin/item/move") {
     const it = (await sql`select id,kind,extra from site_items where id=${body.id}`)[0]; if (!it) return json({ error: "not_found" }, 404);
     const sib = (await sql`select id from site_items where kind=${it.kind} and (${it.kind}<>'episode' or extra->>'series'=${it.extra?.series || ""}) order by position,created_at`).map(r => r.id);
-    const i = sib.indexOf(it.id), j = i + (body.dir < 0 ? -1 : 1);
+    const i = sib.indexOf(it.id), dir = body.dir < 0 ? -1 : 1;
+    let j = i + dir;
+    if (it.kind === "package") {
+      const lineOf = Object.fromEntries((await sql`select id,coalesce(extra->>'line','') l from site_items where kind='package'`).map(r => [r.id, r.l]));
+      while (j >= 0 && j < sib.length && lineOf[sib[j]] !== lineOf[it.id]) j += dir;
+    }
     if (j < 0 || j >= sib.length) return json({ ok: 1 });
     [sib[i], sib[j]] = [sib[j], sib[i]];
     await sql.transaction(sib.map((id, n) => sql`update site_items set position=${n + 1} where id=${id}`));
