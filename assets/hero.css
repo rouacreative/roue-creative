@@ -1,39 +1,47 @@
-/* ROUA hero: a tilted wall of its own work, playing muted loops. Posters load first (tiny), clips load only for the few cards in view. */
+/* ROUA hero: a showreel player. One film at a time from ROUA's own works, each new film opens from the center (clip-path), with a slate showing the work title and a progress bar. */
 .hx{position:absolute;inset:0;overflow:hidden;background:#050505}
 .lp-img,.lp-wm{display:none!important}
-.hw{position:absolute;inset:-12% -22%;display:flex;gap:12px;justify-content:center;transform:rotate(-8deg) scale(1.08);transform-origin:50% 40%;opacity:calc(1 - var(--e,0) * .35)}
-.hw-col{flex:0 0 clamp(120px,34vw,210px);overflow:visible}
-.hw-col:nth-child(n+4){display:none}
-.hw-tr{display:flex;flex-direction:column;gap:12px;animation:hwUp 70s linear infinite;will-change:transform}
-.hw-col.k1 .hw-tr{animation-name:hwDown;animation-duration:84s}
-.hw-col.k2 .hw-tr{animation-duration:62s}
-.hw-col.k3 .hw-tr{animation-name:hwDown;animation-duration:76s}
-.hw-col.k4 .hw-tr{animation-duration:90s}
-@keyframes hwUp{to{transform:translateY(-50%)}}
-@keyframes hwDown{from{transform:translateY(-50%)}to{transform:none}}
-.hw-c{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(244,183,73,.55),0 10px 30px rgba(0,0,0,.6)}
-.hw-c img,.hw-c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hw-c video{opacity:0;transition:opacity .6s}.hw-c video.on{opacity:1}
-.hx::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(5,5,5,.55) 0,rgba(5,5,5,.15) 22%,rgba(5,5,5,.55) 50%,rgba(5,5,5,.94) 74%,#050505)}
-.hx-vig{position:absolute;inset:0;z-index:3;background:radial-gradient(130% 100% at 50% 45%,transparent 50%,rgba(0,0,0,.7));pointer-events:none}
+.rl-bg{position:absolute;inset:-8%;filter:blur(38px) saturate(1.3) brightness(.5);transform:scale(1.2)}
+.rl-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s}
+.rl-bg img:last-child{opacity:0}
+.rl-film{position:absolute;inset:0;overflow:hidden;transform:scale(calc(1 + var(--e,0) * .04));opacity:calc(1 - var(--e,0) * .3)}
+.rl-film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl-v{clip-path:inset(50% 50% 50% 50%);background:#000}
+.rl-v.top{z-index:2}
+.rl-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.7) 0,rgba(5,5,5,0) 22%,rgba(5,5,5,.15) 42%,rgba(5,5,5,.82) 66%,#050505 92%)}
+.rl-slate{position:absolute;z-index:4;top:170px;inset-inline:22px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.rl-rec{display:inline-flex;align-items:center;gap:8px;font:700 11px Quicksand,sans-serif;letter-spacing:.2em;color:#F4B749}
+.rl-rec b{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:rlBlink 1.4s infinite}
+@keyframes rlBlink{50%{opacity:.25}}
+.rl-ttl{display:flex;flex-direction:column;gap:2px;min-height:44px}
+.rl-ttl em{font-style:normal;font-size:12px;color:#F4B749;font-weight:700}
+.rl-ttl strong{font-size:18px;font-weight:800}
+.rl-ttl.sw{animation:rlIn .6s .35s both}
+@keyframes rlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rl-bars{display:flex;gap:6px;direction:ltr}
+.rl-bars u{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;position:relative;text-decoration:none}
+.rl-bars u::after{content:"";position:absolute;inset:0;background:#F4B749;transform:scaleX(0);transform-origin:left}
+.rl-bars u.done::after{transform:scaleX(1)}
+.rl-bars u.cur::after{animation:rlBar var(--d,5s) linear forwards}
+@keyframes rlBar{to{transform:scaleX(1)}}
 .lp-shade{background:none!important}
-.lp-js .lp-copy{justify-content:flex-end;padding-bottom:150px}
-.lp-js .lp-copy h1{font-size:30px;line-height:1.5;background:linear-gradient(180deg,#fff 40%,#FEF6B5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(0,0,0,.9))}
+.lp-js .lp-copy{justify-content:flex-end;padding-bottom:140px}
+.lp-js .lp-copy h1{font-size:31px;line-height:1.5;color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.85)}
 .lp-js .lp-more{max-height:none;opacity:1;overflow:visible;transform:none}
 .lp-js .lp-more p{max-height:calc(var(--t2) * 240px);opacity:var(--t2);overflow:hidden;margin-top:calc(var(--t2) * 14px);margin-bottom:calc(var(--t2) * 14px);border-top-width:0}
-.lp-js .lp-actions{margin-top:22px;gap:12px;flex-wrap:wrap}
+.lp-js .lp-actions{margin-top:20px;gap:12px;flex-wrap:wrap}
 .lp-js .lp-actions .btn{font-size:15px;padding:13px 22px}
 .lp-js .lp-actions .btn.gold{box-shadow:0 8px 28px rgba(244,183,73,.35)}
-.lp-js .lp-actions .btn.ghost{background:rgba(5,5,5,.5);border-color:rgba(244,183,73,.7);color:#F4B749}
-@media(min-width:700px){.hw-col:nth-child(4){display:block}.hw{inset:-14% -8%}}
-@media(min-width:1100px){.hw-col:nth-child(5){display:block}}
+.lp-js .lp-actions .btn.ghost{background:rgba(5,5,5,.55);border-color:rgba(244,183,73,.7);color:#F4B749}
 @media(min-width:900px){
- .hx::before{background:linear-gradient(90deg,rgba(5,5,5,.05) 0,rgba(5,5,5,.25) 38%,rgba(5,5,5,.9) 62%,#050505 80%)}
- .hw{inset:-14% 34% -14% -3%;justify-content:center;transform:rotate(-8deg) scale(1.05)}
- .hw-col{flex-basis:12.2vw}
- .lp-js .lp-copy{justify-content:center;align-items:flex-start;text-align:start;padding-bottom:48px;padding-left:50%}
+ .rl-bg{filter:blur(46px) saturate(1.35) brightness(.62)}
+ .rl-film{inset:auto;left:7%;top:50%;height:min(84vh,780px);aspect-ratio:9/16;width:auto;transform:translateY(-50%) scale(calc(1 - var(--e,0) * .08));border-radius:20px;box-shadow:0 0 0 1px rgba(244,183,73,.6),0 30px 90px rgba(0,0,0,.7),0 0 120px rgba(244,183,73,.18)}
+ .rl-shade{background:linear-gradient(90deg,rgba(5,5,5,0) 0,rgba(5,5,5,.2) 30%,rgba(5,5,5,.88) 56%,#050505 78%)}
+ .rl-slate{top:auto;bottom:calc(50% - min(42vh,390px) + 18px);inset-inline:auto;left:calc(7% + 18px);width:calc(min(84vh,780px) * .5625 - 36px)}
+ .rl-slate::before{content:"";position:absolute;inset:-60px -18px -18px;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:-1;border-radius:0 0 20px 20px}
+ .lp-js .lp-copy{justify-content:center;align-items:flex-start;text-align:start;padding-bottom:48px;padding-left:46%}
  .lp-js .lp-copy .lp-more p{margin-inline:0}
  .lp-js .lp-actions{justify-content:flex-start}
  .lp-js .lp-copy h1{font-size:calc(42px + var(--e) * 6px)}
 }
-@media(prefers-reduced-motion:reduce){.hw-tr{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rl-bars u.cur::after{animation:none;transform:scaleX(1)}}
