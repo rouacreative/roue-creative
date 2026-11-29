@@ -107,7 +107,7 @@
   function close(){if(!box)return;var v=box.querySelector('video');try{v.pause()}catch(e){}box.remove();box=null;document.documentElement.classList.remove('lp-lb-open')}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('.lp-vid');if(!a)return;e.preventDefault();
+    var a=e.target.closest&&e.target.closest('.lp-vid');if(!a||!a.hasAttribute('data-video'))return;e.preventDefault();
     var img=a.querySelector('img');open(a.getAttribute('data-video'),(a.querySelector('h3')||{}).textContent,img&&img.naturalHeight>img.naturalWidth*1.2||a.hasAttribute('data-port'));
   });
 })();

@@ -7,6 +7,8 @@
 <title>اطلب خدمتك — ROUA</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/brand.css">
 <script src="assets/site-cms.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#03301F">
@@ -14,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="ROUA"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="/app/assets/icon-192.png">
 </head>
-<body>
+<body class="brand">
 
 <div data-demo-only="1" class="demo-ribbon"><strong>نسخة تجريبية للعرض فقط</strong> — الأعمال والأسعار أمثلة مؤقتة</div>
 
@@ -49,11 +51,11 @@
   </div>
 </header>
 
-<div class="wrap">
-  <div class="page-intro">
+<div class="pg-hero"><div class="wrap"><div class="page-intro" data-k="ابدأ مشروعك">
     <h1 data-cms="request_h1">اطلب خدمتك</h1>
     <p data-cms="request_p">احكِ لنا عن مشروعك وسيتواصل معك فريق الشركة. أو راسلنا مباشرة على واتساب.</p>
-  </div>
+  </div></div></div>
+<div class="wrap">
 
   <div class="form-grid">
     <form data-cms-form="request" class="form" data-demo="نسخة تجريبية — لم يُرسل الطلب بعد. الإرسال الفعلي يُفعّل عند الإطلاق">
@@ -138,5 +140,6 @@
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/landing.js" defer></script>
 </body>
 </html>

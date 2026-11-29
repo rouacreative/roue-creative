@@ -1,0 +1,50 @@
+/* ROUA inner pages: same identity as the home page (deep green, gold, ivory). Loaded after style.css and landing.css. */
+body.brand{background:#FBF7EE}
+.pg-hero{position:relative;overflow:hidden;background:radial-gradient(700px 320px at 85% -10%,rgba(244,183,73,.22),transparent 70%),linear-gradient(160deg,#021a11,#053D28 130%);color:#fff;padding:38px 0 52px;border-radius:0 0 34px 34px;margin-bottom:6px}
+.pg-hero::after{content:"";position:absolute;left:-40px;bottom:-60px;width:260px;height:260px;background:url(img/roua-symbol.png) center/contain no-repeat;opacity:.07;filter:brightness(2);pointer-events:none}
+.pg-hero .wrap{position:relative;z-index:1}
+.pg-hero .page-intro{padding:0}
+.pg-hero .page-intro::before{content:attr(data-k);display:inline-block;border:1px solid rgba(244,183,73,.55);color:#F4B749;border-radius:999px;padding:5px 15px;font-size:12.5px;font-weight:700;margin-bottom:14px}
+.pg-hero h1{font-size:30px;line-height:1.45;color:#fff}
+.pg-hero h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,#AE6E1E,#F4B749,#FEF6B5);margin-top:14px}
+.pg-hero .page-intro p{color:#CFE5DB;font-size:15px;line-height:1.95;margin-top:14px;max-width:620px}
+@media(min-width:700px){.pg-hero{padding:58px 0 72px;border-radius:0 0 48px 48px}.pg-hero h1{font-size:42px}.pg-hero::after{width:380px;height:380px;left:4%}}
+/* filters */
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:26px -16px 22px;padding:2px 16px 8px;gap:8px;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;white-space:nowrap;background:#fff;border:1px solid #E4DDCB;color:#3d5a4f;padding:9px 18px;font-size:14px;transition:.2s}
+.tab:hover{border-color:#F4B749;color:#02301F}
+.tab.active{background:#02301F;border-color:#F4B749;color:#F4B749;box-shadow:0 6px 18px rgba(2,48,31,.22)}
+@media(min-width:900px){.tabs{flex-wrap:wrap;overflow:visible;margin:30px 0 26px;padding:0}}
+/* works grid */
+.cards.lp-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.cards.lp-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media(min-width:1100px){.cards.lp-grid{grid-template-columns:repeat(4,1fr)}}
+.cards.lp-grid .lp-vid .work-body h3{font-size:14px}
+.cards.lp-grid .lp-vid .cat{font-size:11px;padding:3px 10px}
+/* generic cards on every page */
+.work,.price,.member,.form,.reel,.episode,.series-card{border-color:#E4DDCB}
+.price{border-radius:18px;transition:transform .25s,box-shadow .25s}
+.price:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(5,61,40,.14)}
+.price.featured{border:2px solid #F4B749;background:linear-gradient(180deg,#fff,#FFF9E8)}
+.price .badge{background:#02301F;color:#F4B749}
+.price .amount{color:#02301F}
+.price .btn.primary{background:#02301F;border-color:#02301F;color:#F4B749}
+.price ul li::before{color:#AE6E1E}
+.member{border-radius:18px;transition:transform .25s,box-shadow .25s}
+.member:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(5,61,40,.13)}
+.member .avatar{box-shadow:0 0 0 3px #F4B749}
+.member .role{color:#AE6E1E}
+.btn.primary{background:#02301F;border-color:#02301F;color:#fff}
+.btn.primary:hover{background:#F4B749;border-color:#F4B749;color:#02301F}
+.form{border-radius:18px;box-shadow:0 14px 40px rgba(5,61,40,.08)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #F4B749;outline-offset:0;border-color:#F4B749}
+.reels .reel,.reel{border-radius:16px}
+.reel .play{background:rgba(2,26,17,.55);border:1px solid #F4B749;color:#F4B749}
+/* closing band */
+.pg-cta{margin-top:56px}
+.site-footer{margin-top:0;border-top:3px solid #F4B749}
+.pg-cta + .site-footer{margin-top:0}
+/* motion reveal for inner cards */
+.lp-js .price,.lp-js .member,.lp-js .reel,.lp-js .episode,.lp-js .form{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.lp-js .price.in,.lp-js .member.in,.lp-js .reel.in,.lp-js .episode.in,.lp-js .form.in{opacity:1;transform:none}

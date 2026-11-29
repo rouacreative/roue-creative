@@ -10,7 +10,12 @@ export const FONTS = { "": "الافتراضي", "Cairo": "Cairo", "Tajawal": "T
 const BUILTIN = ["desk", "drama", "falcon", "grandma", "headphones", "hero", "kids", "product", "scifi"].map(n => `assets/img/${n}.jpg`);
 export const THEME_DEFAULT = { bg: "#FBF7EE", ink: "#053D28", accent: "#085436", dark: "#03301F", card: "#ffffff", font: "" };
 const LINKS = ["youtube", "facebook", "instagram", "tiktok", "linkedin", "whatsapp", "phone", "email"];
-export const catsOf = site => (Array.isArray(site.categories) && site.categories.length ? site.categories : Object.entries(FILTERS).map(([id, name]) => ({ id, name })));
+export const SECTORS = [["realestate", "عقارات"], ["hotels", "فنادق"], ["ads", "إعلانات"], ["clinics", "عيادات وتجميل"], ["food", "مطاعم"], ["retail", "تجزئة"], ["gyms", "جيمات"], ["edu", "تعليم"]];
+export const catsOf = site => {
+  const base = Array.isArray(site.categories) && site.categories.length ? site.categories : Object.entries(FILTERS).map(([id, name]) => ({ id, name }));
+  const have = new Set(base.map(c => c.id));
+  return [...SECTORS.filter(([id]) => !have.has(id)).map(([id, name]) => ({ id, name })), ...base].slice(0, 12);
+};
 const SITE_DEFAULT = { theme: {}, texts: {}, images: {}, links: {}, hide_demo: false, managed: {} };
 
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);

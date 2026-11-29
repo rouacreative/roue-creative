@@ -48,7 +48,7 @@
     return t;
   }
   function workCard(it, story) {
-    var a = el('a', story ? 'story' : 'work'); a.href = 'watch.html?id=' + it.id;
+    var a = el('a', story ? 'story' : 'work lp-vid'); a.href = 'watch.html?id=' + it.id;
     if (!story) a.setAttribute('data-cat', (it.extra && it.extra.filter) || '');
     a.appendChild(thumb(it));
     if (story) { a.appendChild(el('h3', null, it.title)); a.appendChild(el('p', null, it.sub)); }
@@ -96,7 +96,7 @@
   }
   function buildTabs(box, list) {
     var tabs = $('.tabs'); if (!tabs || !SITE.categories) return;
-    var used = SITE.categories.filter(function (c) { return list.some(function (i) { return (i.extra && i.extra.filter) === c.id; }); });
+    var used = SITE.categories.filter(function (c) { return list.some(function (i) { return (i.extra && i.extra.filter) === c.id; }) || $$('[data-cat]', box).some(function (n) { return n.getAttribute('data-cat') === c.id; }); });
     tabs.textContent = ''; var all = el('button', 'tab active', 'الكل'); all.setAttribute('data-filter', 'all'); tabs.appendChild(all);
     used.forEach(function (c) { var b = el('button', 'tab', c.name); b.setAttribute('data-filter', c.id); tabs.appendChild(b); });
     if (used.length < 1) { tabs.style.display = 'none'; return; } tabs.style.display = '';
@@ -113,7 +113,8 @@
       if (!SITE.managed || !SITE.managed[kind]) return; /* لسه المحتوى الثابت */
       var list = ITEMS.filter(function (i) { return i.kind === kind; }), lim = +box.getAttribute('data-limit') || 0;
       if (lim) list = list.slice(0, lim);
-      box.textContent = '';
+      var keep = box.hasAttribute('data-cms-append'); if (!keep) box.textContent = '';
+      if (keep && !list.length) { buildTabs(box, list); return; }
       if (!list.length) { box.appendChild(el('p', 'empty-msg', 'قريبًا… بنجهّز المحتوى.')); var tb = $('.tabs'); if (tb && (kind === 'work' || kind === 'reel')) tb.style.display = 'none'; return; }
       list.forEach(function (it, n) { box.appendChild(kind === 'reel' ? reelCard(it, list.filter(function (r) { return r.yt; }), list.filter(function (r) { return r.yt; }).indexOf(it)) : kind === 'package' ? packageCard(it) : kind === 'member' ? memberCard(it) : workCard(it, box.getAttribute('data-card') === 'story')); });
       if (kind === 'work' || kind === 'reel') buildTabs(box, list);

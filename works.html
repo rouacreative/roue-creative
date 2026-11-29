@@ -7,6 +7,8 @@
 <title>الأعمال — ROUA</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/brand.css">
 <script src="assets/site-cms.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#03301F">
@@ -14,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="ROUA"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="/app/assets/icon-192.png">
 </head>
-<body>
+<body class="brand">
 
 <div data-demo-only="1" class="demo-ribbon"><strong>نسخة تجريبية للعرض فقط</strong> — الأعمال والأسعار أمثلة مؤقتة</div>
 
@@ -49,51 +51,97 @@
   </div>
 </header>
 
-<div class="wrap">
-  <div class="page-intro">
+<div class="pg-hero"><div class="wrap"><div class="page-intro" data-k="أعمالنا">
     <h1 data-cms="works_h1">أعمالنا</h1>
-    <p data-cms="works_p">مختارات من إنتاج الشركة: إعلانات، سلاسل، وقصص قصيرة. الفيديوهات تُعرض من قناتنا على يوتيوب مباشرة هنا.</p>
-  </div>
+    <p data-cms="works_p">شغل منفّذ فعلًا لعملاء في قطاعات مختلفة. اختار القطاع وشوف الفيديوهات.</p>
+  </div></div></div>
+<div class="wrap">
 
   <div class="tabs">
     <button class="tab active" data-filter="all">الكل</button>
+    <button class="tab" data-filter="realestate">عقارات</button>
+    <button class="tab" data-filter="hotels">فنادق</button>
     <button class="tab" data-filter="ads">إعلانات</button>
-    <button class="tab" data-filter="series">سلاسل</button>
-    <button class="tab" data-filter="shorts">قصص قصيرة</button>
-    <button class="tab" data-filter="motion">موشن جرافيك</button>
+    <button class="tab" data-filter="clinics">عيادات وتجميل</button>
+    <button class="tab" data-filter="food">مطاعم</button>
+    <button class="tab" data-filter="edu">تعليم</button>
   </div>
 
   <section class="section" style="padding-top:0">
-    <div data-cms-list="work" class="cards">
-      <a class="work" href="watch.html" data-cat="ads">
-        <div class="thumb"><img src="assets/img/product.jpg" alt="إعلان منتج" loading="lazy"><span class="cat">إعلان</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>إعلان منتج — عنوان مؤقت</h3><p>فيديو إعلاني قصير · ٣٠ ثانية</p></div>
+    <div data-cms-list="work" data-cms-append="1" class="cards lp-grid">
+      <a class="work lp-vid" href="#" data-cat="realestate" data-video="assets/portfolio/p1.mp4">
+        <div class="thumb"><img src="assets/portfolio/p1.jpg" alt="إعلان معماري" loading="lazy"><span class="cat">عقارات</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان معماري</h3><p>سبتمبر 2026</p></div>
       </a>
-      <a class="work" href="watch.html" data-cat="series">
-        <div class="thumb"><img src="assets/img/kids.jpg" alt="سلسلة تعليم الأطفال" loading="lazy"><span class="cat">سلسلة</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>سلسلة تعليم الأطفال — عنوان مؤقت</h3><p>الموسم الأول · ١٢ حلقة</p></div>
+      <a class="work lp-vid" href="#" data-cat="hotels" data-video="assets/portfolio/p2.mp4">
+        <div class="thumb"><img src="assets/portfolio/p2.jpg" alt="فندق الكرنك" loading="lazy"><span class="cat">فنادق</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>فندق الكرنك</h3><p>عمل منفّذ</p></div>
       </a>
-      <a class="work" href="watch.html" data-cat="shorts">
-        <div class="thumb"><img src="assets/img/scifi.jpg" alt="مشهد سينمائي قصير" loading="lazy"><span class="cat">قصص قصيرة</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>مشهد سينمائي قصير — عنوان مؤقت</h3><p>فيلم قصير · دقيقتان</p></div>
+      <a class="work lp-vid" href="#" data-cat="ads" data-video="assets/portfolio/p3.mp4">
+        <div class="thumb"><img src="assets/portfolio/p3.jpg" alt="عروض البلاك فرايداي" loading="lazy"><span class="cat">إعلانات</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>عروض البلاك فرايداي</h3><p>نوفمبر 2026</p></div>
       </a>
-      <a class="work" href="watch.html" data-cat="motion">
-        <div class="thumb"><img src="assets/img/desk.jpg" alt="فيديو تعريفي لشركة" loading="lazy"><span class="cat">موشن</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>فيديو تعريفي لشركة — عنوان مؤقت</h3><p>موشن جرافيك · دقيقة</p></div>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p4.mp4">
+        <div class="thumb"><img src="assets/portfolio/p4.jpg" alt="براندينج دكتور تحاليل" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>براندينج دكتور تحاليل</h3><p>سبتمبر 2026</p></div>
       </a>
-      <a class="work" href="watch.html" data-cat="ads">
-        <div class="thumb"><img src="assets/img/headphones.jpg" alt="إعلان خدمة" loading="lazy"><span class="cat">إعلان</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>إعلان خدمة — عنوان مؤقت</h3><p>فيديو إعلاني · ٤٥ ثانية</p></div>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p5.mp4">
+        <div class="thumb"><img src="assets/portfolio/p5.jpg" alt="وصفة الشوفان" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>وصفة الشوفان</h3><p>سبتمبر 2026</p></div>
       </a>
-      <a class="work" href="watch.html" data-cat="series">
-        <div class="thumb"><img src="assets/img/drama.jpg" alt="سلسلة درامية قصيرة" loading="lazy"><span class="cat">سلسلة</span><span class="play">▶</span></div>
-        <div class="work-body"><h3>سلسلة درامية قصيرة — عنوان مؤقت</h3><p>٨ حلقات · قريبًا</p></div>
+      <a class="work lp-vid" href="#" data-cat="edu" data-video="assets/portfolio/p6.mp4">
+        <div class="thumb"><img src="assets/portfolio/p6.jpg" alt="أكاديمية أفق" loading="lazy"><span class="cat">تعليم</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>أكاديمية أفق</h3><p>أكتوبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="ads" data-video="assets/portfolio/p7.mp4">
+        <div class="thumb"><img src="assets/portfolio/p7.jpg" alt="إعلان" loading="lazy"><span class="cat">إعلانات</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان</h3><p>سبتمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="ads" data-video="assets/portfolio/p8.mp4">
+        <div class="thumb"><img src="assets/portfolio/p8.jpg" alt="إعلان البوادي" loading="lazy"><span class="cat">إعلانات</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان البوادي</h3><p>نوفمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p9.mp4">
+        <div class="thumb"><img src="assets/portfolio/p9.jpg" alt="إعلان معمل تحاليل" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان معمل تحاليل</h3><p>سبتمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p10.mp4">
+        <div class="thumb"><img src="assets/portfolio/p10.jpg" alt="إعلان هيالورنيك سيروم" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان هيالورنيك سيروم</h3><p>نوفمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p11.mp4">
+        <div class="thumb"><img src="assets/portfolio/p11.jpg" alt="وش سالفة علامات التمدد" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>وش سالفة علامات التمدد</h3><p>أكتوبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="food" data-video="assets/portfolio/p12.mp4">
+        <div class="thumb"><img src="assets/portfolio/p12.jpg" alt="إعلان البرجر" loading="lazy"><span class="cat">مطاعم</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>إعلان البرجر</h3><p>نوفمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p13.mp4">
+        <div class="thumb"><img src="assets/portfolio/p13.jpg" alt="وصفة الجرجير" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>وصفة الجرجير</h3><p>سبتمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p14.mp4">
+        <div class="thumb"><img src="assets/portfolio/p14.jpg" alt="الحديد" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>الحديد</h3><p>نوفمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="clinics" data-video="assets/portfolio/p15.mp4">
+        <div class="thumb"><img src="assets/portfolio/p15.jpg" alt="الدايت" loading="lazy"><span class="cat">عيادات وتجميل</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>الدايت</h3><p>نوفمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="edu" data-video="assets/portfolio/p16.mp4">
+        <div class="thumb"><img src="assets/portfolio/p16.jpg" alt="حديث والشرح للأطفال" loading="lazy"><span class="cat">تعليم</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>حديث والشرح للأطفال</h3><p>سبتمبر 2026</p></div>
+      </a>
+      <a class="work lp-vid" href="#" data-cat="edu" data-video="assets/portfolio/p17.mp4">
+        <div class="thumb"><img src="assets/portfolio/p17.jpg" alt="فيديو تعليمي" loading="lazy"><span class="cat">تعليم</span><span class="play">▶</span></div>
+        <div class="work-body"><h3>فيديو تعليمي</h3><p>سبتمبر 2026</p></div>
       </a>
     </div>
-
-    <div data-demo-only="1" class="note"><strong>ملاحظة الديمو:</strong> الصور والعناوين والتصنيفات أمثلة مؤقتة — تُستبدل بأعمال الشركة الحقيقية فور تجهيزها، وتُعرض الفيديوهات بتضمين يوتيوب من قناة الشركة.</div>
   </section>
 </div>
+
+<section class="lp-cta pg-cta"><div class="wrap"><h2>جاهز نحوّل فكرتك لشغل حقيقي؟</h2><p>احكيلنا عن مشروعك ونرد عليك بخطة واضحة.</p><a class="btn gold" href="request.html">اطلب استشارة مجانية</a></div></section>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -106,5 +154,6 @@
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/landing.js" defer></script>
 </body>
 </html>
