@@ -92,12 +92,22 @@
   }
 })();
 
-/* portfolio: tap a card to play its video in place */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.lp-vid'); if (!a) return;
-  e.preventDefault();
-  var th = a.querySelector('.thumb'); if (!th || th.querySelector('video')) return;
-  var v = document.createElement('video'); v.src = a.getAttribute('data-video'); v.controls = true; v.autoplay = true; v.playsInline = true; v.className = 'lp-playing';
-  th.appendChild(v);
-  th.classList.add('is-playing');
-});
+/* portfolio: clean lightbox player */
+(function(){
+  var box;
+  function open(src,title,port){
+    close();
+    box=document.createElement('div');box.className='lp-lb'+(port?' port':'');
+    box.innerHTML='<div class="lp-lb-in"><button class="lp-lb-x" aria-label="إغلاق">×</button><video controls autoplay playsinline></video><div class="lp-lb-t"></div></div>';
+    box.querySelector('video').src=src;box.querySelector('.lp-lb-t').textContent=title||'';
+    box.addEventListener('click',function(e){if(e.target===box||e.target.className==='lp-lb-x')close()});
+    document.body.appendChild(box);document.documentElement.classList.add('lp-lb-open');
+    requestAnimationFrame(function(){box.classList.add('on')});
+  }
+  function close(){if(!box)return;var v=box.querySelector('video');try{v.pause()}catch(e){}box.remove();box=null;document.documentElement.classList.remove('lp-lb-open')}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.lp-vid');if(!a)return;e.preventDefault();
+    var img=a.querySelector('img');open(a.getAttribute('data-video'),(a.querySelector('h3')||{}).textContent,img&&img.naturalHeight>img.naturalWidth*1.2||a.hasAttribute('data-port'));
+  });
+})();
