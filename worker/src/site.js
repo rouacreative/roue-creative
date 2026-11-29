@@ -84,6 +84,7 @@ export function cleanLines(list) {
 }
 /* One-time seed of the Packages page content (replaces the three untouched placeholder packages). */
 export async function ensurePackages(sql, site) {
+  await ensureTeamClean(sql);
   if (Array.isArray(site.package_lines)) return site;
   const got = await sql`insert into settings(k,v) values('pk_seed','1') on conflict (k) do nothing returning k`;
   if (!got.length) return await getSite(sql);
@@ -95,6 +96,14 @@ export async function ensurePackages(sql, site) {
     await saveSite(sql, s);
     return s;
   } catch (e) { await sql`delete from settings where k='pk_seed'`; throw e; }
+}
+
+// One-time: the four team cards were seeded with invented roles and blurbs. Clear them (names stay) until the owner sets real roles.
+async function ensureTeamClean(sql) {
+  const got = await sql`insert into settings(k,v) values('team_clean','1') on conflict (k) do nothing returning k`;
+  if (!got.length) return;
+  try { await sql`update site_items set sub='', extra = coalesce(extra,'{}'::jsonb) || '{"role":""}'::jsonb where kind='member' and extra->>'role' in ('مخرج ومدير إبداعي','كاتب سيناريو ومحتوى','مهندس ذكاء اصطناعي','منتج ومدير مشاريع')`; }
+  catch (e) { await sql`delete from settings where k='team_clean'`; throw e; }
 }
 
 async function cleanItem(sql, b, old, site) {

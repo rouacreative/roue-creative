@@ -65,7 +65,7 @@
   }
   function memberCard(it) {
     var d = el('div', 'member'), av = el('div', 'avatar'), src = img(it.image);
-    if (src) { var i = el('img'); i.src = src; i.alt = it.title; av.appendChild(i); } else av.textContent = (it.title || '؟').trim().charAt(0);
+    if (src) { var i = el('img'); i.src = src; i.alt = it.title; av.appendChild(i); } else av.textContent = ((it.title || '').replace(/[«»\s]/g, '').charAt(0)) || '؟';
     d.appendChild(av); d.appendChild(el('h3', null, it.title)); d.appendChild(el('div', 'role', (it.extra && it.extra.role) || '')); d.appendChild(el('p', null, it.sub)); return d;
   }
   function reelCard(it, list, idx) {

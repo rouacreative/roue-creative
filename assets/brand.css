@@ -86,3 +86,5 @@ body.brand{background:#FBF7EE}
 .pk-badge{position:absolute;top:14px;inset-inline-end:14px;background:#02301F;color:#F4B749;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700}
 .pk-featured{border:2px solid #F4B749}
 .pk-grid.n1{max-width:440px}
+
+.member .role:empty,.member p:empty{display:none}
