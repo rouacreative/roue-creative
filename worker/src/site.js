@@ -117,8 +117,8 @@ async function ensureZikola(sql) {
     for (const r of old) await sql`delete from site_items where kind='episode' and extra->>'series'=${r.id}`;
     await sql`delete from site_items where kind='series' and title = any(${DEMO_SERIES})`;
     const [sr] = await sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position,published) values('series','أرض زيكولا','مستوحاة من رواية أرض زيكولا للكاتب عمرو عبد الحميد','سلسلة','assets/img/zikola.jpg','','{}',1,true) returning id`;
-    for (const [n, t] of [[1, "الحلقة الأولى: الرفض"], [2, "الحلقة الثانية: السر المدفون"]])
-      await sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position,published) values('episode',${t},'','','','',${JSON.stringify({ series: sr.id })},${n},true)`;
+    for (const [n, t, ds] of [[1, "الحلقة الأولى: الرفض", "قرار واحد هيغير كل حاجة! تجربة درامية سينمائية باستخدام الذكاء الاصطناعي، مستوحاة من رواية أرض زيكولا للكاتب عمرو عبد الحميد. شاهدوا الحلقة للنهاية، وقولولي في التعليقات: لو كنت مكان خالد.. كنت هتغامر بحياتك علشان تغير مصيرك؟"], [2, "الحلقة الثانية: السر المدفون", ""]])
+      await sql`insert into site_items(kind,title,sub,cat,image,yt,extra,position,published) values('episode',${t},${ds},'','','',${JSON.stringify({ series: sr.id })},${n},true)`;
   } catch (e) { await sql`delete from settings where k='zikola_seed'`; throw e; }
 }
 

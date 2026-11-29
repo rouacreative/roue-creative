@@ -200,7 +200,7 @@
         eps.forEach(function (e) {
           var a = el('a', 'episode' + (e === cur ? ' current' : '')); a.href = 'watch.html?id=' + series.id + '&ep=' + e.id;
           var th = el('span', 'ep-thumb'), s = img(e.image) || img(series.image) || ytThumb(e.yt); if (s) { var i = el('img'); i.src = s; i.alt = ''; i.loading = 'lazy'; th.appendChild(i); } th.appendChild(el('span', null, '▶')); a.appendChild(th);
-          var d = el('div'); d.appendChild(el('h4', null, e.title)); d.appendChild(el('p', null, e.sub)); a.appendChild(d); aside.appendChild(a);
+          var d = el('div'); d.appendChild(el('h4', null, e.title)); d.appendChild(el('p', null, (e.sub || '').length > 60 ? '' : e.sub)); a.appendChild(d); aside.appendChild(a);
         });
       }
     }
