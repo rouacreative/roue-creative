@@ -1,29 +1,9 @@
-/* ROUA hero: a showreel player. One film at a time from ROUA's own works, each new film opens from the center (clip-path), with a slate showing the work title and a progress bar. */
+/* ROUA hero: the identity image (team, AI brain, film strip), black and gold. */
 .hx{position:absolute;inset:0;overflow:hidden;background:#050505}
+.hx img{position:absolute;top:0;inset-inline:0;width:100%;height:66%;object-fit:cover;object-position:36% 50%;transform:scale(calc(1.02 + var(--e,0) * .05));-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.5) 0,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 40%,rgba(5,5,5,.75) 62%,#050505 80%)}
 .lp-img,.lp-wm{display:none!important}
-.rl-bg{position:absolute;inset:-8%;filter:blur(38px) saturate(1.3) brightness(.5);transform:scale(1.2)}
-.rl-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s}
-.rl-bg img:last-child{opacity:0}
-.rl-film{position:absolute;inset:0;overflow:hidden;transform:scale(calc(1 + var(--e,0) * .04));opacity:calc(1 - var(--e,0) * .3)}
-.rl-film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rl-v{clip-path:inset(50% 50% 50% 50%);background:#000}
-.rl-v.top{z-index:2}
-.rl-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,5,.7) 0,rgba(5,5,5,0) 22%,rgba(5,5,5,.15) 42%,rgba(5,5,5,.82) 66%,#050505 92%)}
-.rl-slate{position:absolute;z-index:4;top:170px;inset-inline:22px;display:flex;flex-direction:column;gap:10px;color:#fff}
-.rl-rec{display:inline-flex;align-items:center;gap:8px;font:700 11px Quicksand,sans-serif;letter-spacing:.2em;color:#F4B749}
-.rl-rec b{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 10px #ff3b30;animation:rlBlink 1.4s infinite}
-@keyframes rlBlink{50%{opacity:.25}}
-.rl-ttl{display:flex;flex-direction:column;gap:2px;min-height:44px}
-.rl-ttl em{font-style:normal;font-size:12px;color:#F4B749;font-weight:700}
-.rl-ttl strong{font-size:18px;font-weight:800}
-.rl-ttl.sw{animation:rlIn .6s .35s both}
-@keyframes rlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.rl-bars{display:flex;gap:6px;direction:ltr}
-.rl-bars u{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden;position:relative;text-decoration:none}
-.rl-bars u::after{content:"";position:absolute;inset:0;background:#F4B749;transform:scaleX(0);transform-origin:left}
-.rl-bars u.done::after{transform:scaleX(1)}
-.rl-bars u.cur::after{animation:rlBar var(--d,5s) linear forwards}
-@keyframes rlBar{to{transform:scaleX(1)}}
+@media(min-width:900px){.hx img{transform:none;height:100%;object-position:50% 50%;-webkit-mask-image:none;mask-image:none}.hx::after{background:linear-gradient(180deg,rgba(5,5,5,.45) 0,rgba(5,5,5,0) 14%,rgba(5,5,5,0) 70%,#050505 100%),linear-gradient(270deg,rgba(5,5,5,.35) 0,rgba(5,5,5,0) 40%)}}
 .lp-shade{background:none!important}
 .lp-js .lp-copy{justify-content:flex-end;padding-bottom:140px}
 .lp-js .lp-copy h1{font-size:31px;line-height:1.5;color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.85)}
@@ -39,9 +19,8 @@
  .rl-shade{background:linear-gradient(90deg,rgba(5,5,5,0) 0,rgba(5,5,5,.2) 30%,rgba(5,5,5,.88) 56%,#050505 78%)}
  .rl-slate{top:auto;bottom:calc(50% - min(42vh,390px) + 18px);inset-inline:auto;left:calc(7% + 18px);width:calc(min(84vh,780px) * .5625 - 36px)}
  .rl-slate::before{content:"";position:absolute;inset:-60px -18px -18px;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:-1;border-radius:0 0 20px 20px}
- .lp-js .lp-copy{justify-content:center;align-items:flex-start;text-align:start;padding-bottom:48px;padding-left:46%}
+ .lp-js .lp-copy{justify-content:center;align-items:flex-start;text-align:start;padding-bottom:48px;padding-left:55%}
  .lp-js .lp-copy .lp-more p{margin-inline:0}
  .lp-js .lp-actions{justify-content:flex-start}
- .lp-js .lp-copy h1{font-size:calc(42px + var(--e) * 6px)}
+ .lp-js .lp-copy h1{font-size:calc(38px + var(--e) * 4px)}
 }
-@media(prefers-reduced-motion:reduce){.rl-bars u.cur::after{animation:none;transform:scaleX(1)}}
