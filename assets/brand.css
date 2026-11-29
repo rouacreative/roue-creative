@@ -67,13 +67,13 @@ body.brand{background:#FBF7EE}
 .pk-price span{font-size:13px;color:#AE6E1E;font-weight:700}
 .pk-ask span{font-size:15px;background:#0b0b0b;color:#F4B749;padding:6px 14px;border-radius:999px}
 .pk ul{align-content:start;list-style:none;margin:14px 0 20px;padding:0;display:grid;gap:9px;flex:1}
-.pk li{position:relative;padding-inline-start:24px;font-size:14px;line-height:1.8;color:#2c4a3f}
+.pk li{position:relative;padding-inline-start:24px;font-size:14px;line-height:1.8;color:#3b3524}
 .pk li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:#AE6E1E;font-weight:800;font-size:14px}
 .pk .btn{margin-top:auto}
 .pk-chips,.pk-steps,.pk-note{margin-top:26px}
 .pk-chips h4,.pk-steps h4,.pk-note h4{font-size:16px;color:#0b0b0b;margin-bottom:12px}
 .pk-chips>div{display:flex;flex-wrap:wrap;gap:8px}
-.pk-chips span{background:#fff;border:1px solid #E4DDCB;border-radius:999px;padding:8px 15px;font-size:13.5px;color:#2c4a3f}
+.pk-chips span{background:#fff;border:1px solid #E4DDCB;border-radius:999px;padding:8px 15px;font-size:13.5px;color:#3b3524}
 .pk-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
 .pk-steps li{display:flex;align-items:center;gap:12px;background:#0b0b0b;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
 .pk-steps b{flex:0 0 30px;height:30px;border-radius:50%;background:#F4B749;color:#0b0b0b;display:flex;align-items:center;justify-content:center;font-size:14px}
