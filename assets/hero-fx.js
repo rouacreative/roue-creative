@@ -1,9 +1,11 @@
-(function(){var c=document.querySelector('.hx-dust');if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var x=c.getContext('2d'),W,H,P=[],n=window.innerWidth<700?34:60;
-function size(){var d=Math.min(window.devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
-function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:H+10,s:Math.random()*1.8+.4,v:Math.random()*.35+.1,a:Math.random()*.7+.2,p:Math.random()*6.28}}
-size();for(var i=0;i<n;i++)P.push(mk(true));addEventListener('resize',size);
-var on=true;new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
-(function t(){requestAnimationFrame(t);if(!on)return;x.clearRect(0,0,W,H);
-for(var i=0;i<P.length;i++){var p=P[i];p.y-=p.v;p.p+=.02;p.x+=Math.sin(p.p)*.25;if(p.y<-10)P[i]=mk(false);
-x.beginPath();x.fillStyle='rgba(254,226,140,'+(p.a*(.6+.4*Math.sin(p.p*2)))+')';x.shadowColor='rgba(244,183,73,.9)';x.shadowBlur=8;x.arc(p.x,p.y,p.s,0,6.283);x.fill()}})()})();
+/* Plays only the few clips nearest the hero center; skips video on Data Saver / slow links. */
+(function(){var hx=document.querySelector('.hx');if(!hx)return;
+var cn=navigator.connection||{};if(cn.saveData||/(^|-)2g$/.test(cn.effectiveType||''))return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var vids=[].slice.call(hx.querySelectorAll('video')),max=innerWidth<700?3:6,vis=true;
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(!vis)vids.forEach(stop)}).observe(hx);
+function stop(v){if(!v.paused)v.pause();v.classList.remove('on')}
+function tick(){if(!vis)return;var r=hx.getBoundingClientRect(),cx=r.left+r.width*(innerWidth>=900?.3:.5),cy=r.top+r.height*(innerWidth>=900?.5:.32);
+var a=vids.map(function(v){var b=v.getBoundingClientRect(),d=Math.hypot(b.left+b.width/2-cx,b.top+b.height/2-cy),on=b.bottom>r.top&&b.top<r.bottom&&b.right>0&&b.left<innerWidth;return{v:v,d:on?d:1e9}}).sort(function(x,y){return x.d-y.d});
+a.forEach(function(o,i){var v=o.v;if(i<max&&o.d<1e9){if(!v.src)v.src=v.dataset.src;if(v.paused){var p=v.play();if(p&&p.then)p.then(function(){v.classList.add('on')}).catch(function(){})}}else stop(v)})}
+setInterval(tick,1500);setTimeout(tick,600)})();
