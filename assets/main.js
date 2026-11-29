@@ -16,11 +16,11 @@
     var ic = {
       home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
       works: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
-      reels: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 10l3 2-3 2z"/>',
+      pkg: '<path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M4 6.5l8 4.5 8-4.5M12 11v9"/>',
       series: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
       req: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'
     };
-    var items = [['index', 'index.html', 'الرئيسية', 'home'], ['works', 'works.html', 'الأعمال', 'works'], ['reels', 'reels.html', 'ريلز', 'reels'], ['series', 'series.html', 'السلاسل', 'series'], ['request', 'request.html', 'اطلب خدمتك', 'req']];
+    var items = [['index', 'index.html', 'الرئيسية', 'home'], ['works', 'works.html', 'الأعمال', 'works'], ['packages', 'packages.html', 'الباقات', 'pkg'], ['series', 'series.html', 'السلاسل', 'series'], ['request', 'request.html', 'اطلب خدمتك', 'req']];
     var nav = document.createElement('nav'); nav.className = 'bottom-nav'; nav.setAttribute('aria-label', 'التنقل');
     items.forEach(function (it) {
       var a = document.createElement('a'); a.href = it[1]; if (path === it[0]) a.className = 'on';
