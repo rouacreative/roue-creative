@@ -65,7 +65,11 @@ export async function reply(env, sql, history) {
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") throw new Error("empty");
   const sys = system(await knowledge(sql));
   const run = m => env.AI.run(m, { max_tokens: 2000, temperature: 0.55, ...(m === MODEL ? { reasoning: { effort: "low" } } : {}), messages: [{ role: "system", content: sys }, ...msgs] });
-  let r; try { r = await run(env.BOT_MODEL || MODEL); if (!textOf(r).trim()) throw new Error("empty"); } catch (e) { r = await run(FALLBACK); }
+  const quota = e => /4006|daily free allocation|neurons/i.test(String(e && (e.message || e)));
+  const QUOTA_MSG = "رؤى مشغولة جدًا النهارده وخلّصت رصيد الردود اليومي 🙏 جرّب تكلمنا تاني بكرة، أو سيب طلبك هنا ونرد عليك: https://roua.rouacreative.workers.dev/request.html";
+  let r;
+  try { r = await run(env.BOT_MODEL || MODEL); if (!textOf(r).trim()) throw new Error("empty"); }
+  catch (e) { if (quota(e)) return QUOTA_MSG; try { r = await run(FALLBACK); } catch (e2) { if (quota(e2)) return QUOTA_MSG; throw e2; } }
   const out = textOf(r).replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*/g, "").trim().slice(0, 3800);
   return out || "معلش، حصلت مشكلة بسيطة. جرّب تبعت رسالتك تاني.";
 }
