@@ -1,6 +1,7 @@
 // Roua (رؤى): the ROUA AI assistant. Web chat (POST /api/chat) and Telegram (POST /api/telegram/<secret>).
 // Uses the Workers AI binding "AI" (no key). Telegram needs secrets TELEGRAM_BOT_TOKEN and TELEGRAM_WEBHOOK_SECRET.
 // Prices and packages are read live from the site content, so the bot never invents them.
+import { readyAnswer, intentAnswer, menuKeyboard, INTENTS } from "./faq.js";
 const MODEL = "@cf/openai/gpt-oss-120b", FALLBACK = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
 const clip = (s, n) => String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n);
 
@@ -75,10 +76,15 @@ export async function reply(env, sql, history) {
 }
 
 export async function handleChat(req, env, sql, json, rateLimited) {
-  if (!env.AI) return json({ error: "no_ai" }, 503);
-  if (rateLimited(req, "chat", 10, 150)) return json({ reply: "كثّرت عليّ شوية، استنى دقيقة وكمّل 🙏" }, 429, { "retry-after": "60" });
+  if (rateLimited(req, "chatr", 60, 2000)) return json({ reply: "كثّرت عليّ شوية، استنى دقيقة وكمّل 🙏" }, 429, { "retry-after": "60" });
   let b; try { b = await req.json(); } catch { return json({ error: "bad_json" }, 400); }
-  try { return json({ reply: await reply(env, sql, Array.isArray(b.messages) ? b.messages : []) }); }
+  const hist = Array.isArray(b.messages) ? b.messages : [];
+  try {
+    const last = hist.length ? hist[hist.length - 1] : null;
+    if (last && last.role === "user") { const rd = await readyAnswer(sql, last.content); if (rd) return json({ reply: rd, ready: true }); }
+    if (!env.AI) return json({ error: "no_ai" }, 503);
+    if (rateLimited(req, "chat", 10, 150)) return json({ reply: "كثّرت عليّ شوية، استنى دقيقة وكمّل 🙏" }, 429, { "retry-after": "60" });
+    return json({ reply: await reply(env, sql, hist) }); }
   catch (e) { return json({ error: "chat_failed", d: String(e && e.message).slice(0,200) }, 502); }
 }
 
@@ -91,12 +97,22 @@ export async function handleTelegram(req, env, sql, json, p, ctx) {
   if (!env.TELEGRAM_BOT_TOKEN || !secret) return json({ error: "not_configured" }, 503);
   if (p !== "/api/telegram/" + secret || req.headers.get("x-telegram-bot-api-secret-token") !== secret) return json({ error: "forbidden" }, 403);
   let u; try { u = await req.json(); } catch { return json({ ok: 1 }); }
-  const m = u.message; if (!m || !m.chat || m.chat.type !== "private") return json({ ok: 1 });
-  const chat = m.chat.id, text = clip(m.text, 800);
+  const cb = u.callback_query, m = cb ? cb.message : u.message;
+  if (!m || !m.chat || m.chat.type !== "private") return json({ ok: 1 });
+  const chat = m.chat.id, text = cb ? "" : clip(m.text, 800);
   const work = (async () => {
     try {
-      if (!text) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا! أنا رؤى ابعتلي رسالة نصية وأنا أساعدك." }); return; }
-      if (text.startsWith("/start")) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا بيك في ROUA\nأنا رؤى، مساعدك الذكي. اسألني عن خدماتنا: منصات وتطبيقات، ذكاء اصطناعي، فيديو وإعلانات.\nتحب نبدأ بإيه؟" }); return; }
+      if (cb) {
+        await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
+        const id = String(cb.data || "").startsWith("q:") ? cb.data.slice(2) : "";
+        const ans = INTENTS[id] ? await intentAnswer(sql, id) : null;
+        if (ans) await tg(env, "sendMessage", { chat_id: chat, text: ans, reply_markup: menuKeyboard(), disable_web_page_preview: true });
+        return;
+      }
+      if (!text) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا! أنا رؤى. ابعتلي رسالة نصية وأنا أساعدك." }); return; }
+      if (/^\/(start|menu)/.test(text)) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا بيك في ROUA! أنا رؤى، مساعدك الذكي. اختار من القايمة أو اكتبلي سؤالك أو فكرتك، وأنا أكتبلك برومبت فيديو أو صورة لو حابب.", reply_markup: menuKeyboard() }); return; }
+      const rd = await readyAnswer(sql, text);
+      if (rd) { await tg(env, "sendMessage", { chat_id: chat, text: rd, reply_markup: menuKeyboard(), disable_web_page_preview: true }); return; }
       await sql`create table if not exists tg_chat(chat bigint, at timestamptz default now(), role text, content text)`;
       await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
       const past = (await sql`select role,content from tg_chat where chat=${chat} order by at desc limit 8`).reverse();

@@ -159,7 +159,13 @@ export async function handleAdmin(req, url, p, sql, body, env) {
       sql`select id,kind,title,sub,cat,image,yt,extra,published from site_items order by position,created_at`,
       sql`select id,name,mime,size from media order by created_at desc limit 100`,
       sql`select id,kind,data,handled,created_at::text created_at from inbox order by handled, created_at desc limit 100`]);
-    return json({ site, cats: catsOf(site), items, media, inbox, registry: DEF.texts, filters: FILTERS, fonts: FONTS, theme_default: THEME_DEFAULT });
+    const bf = (await sql`select v from settings where k='bot_faq'`)[0]; let bot_faq = []; try { bot_faq = JSON.parse(bf?.v || "[]"); } catch (_) {}
+    return json({ bot_faq, site, cats: catsOf(site), items, media, inbox, registry: DEF.texts, filters: FILTERS, fonts: FONTS, theme_default: THEME_DEFAULT });
+  }
+  if (p === "/api/admin/bot-faq" && req.method === "POST") {
+    const list = (Array.isArray(body.faq) ? body.faq : []).slice(0, 60).map(x => ({ k: clip(x && x.k, 300), a: clip(x && x.a, 1500) })).filter(x => x.k && x.a);
+    await sql`insert into settings(k,v) values('bot_faq',${JSON.stringify(list)}) on conflict (k) do update set v=excluded.v`;
+    return json({ ok: 1, n: list.length });
   }
   if (p === "/api/admin/site/save") {
     const s = await getSite(sql);

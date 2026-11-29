@@ -13,20 +13,22 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var b = document.createElement('button'); b.id = 'rc-b'; b.setAttribute('aria-label', 'تكلم مع رؤى'); b.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4B749" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var p = document.createElement('div'); p.id = 'rc-p';
-  p.innerHTML = '<div id="rc-h"><div>رؤى<small>مساعد ROUA الذكي</small></div><button id="rc-x" aria-label="إغلاق">×</button></div><div id="rc-m"></div><form id="rc-f"><input id="rc-i" placeholder="اكتب رسالتك..." autocomplete="off" maxlength="600"><button id="rc-s">إرسال</button></form>';
+  p.innerHTML = '<div id="rc-h"><div>رؤى<small>مساعد ROUA الذكي</small></div><button id="rc-x" aria-label="إغلاق">×</button></div><div id="rc-m"></div><div id="rc-q"><button>الخدمات</button><button>الباقات والأسعار</button><button>إزاي أطلب؟</button><button>التواصل</button></div><form id="rc-f"><input id="rc-i" placeholder="اكتب رسالتك..." autocomplete="off" maxlength="600"><button id="rc-s">إرسال</button></form>';
   document.body.appendChild(b); document.body.appendChild(p);
   var m = p.querySelector('#rc-m'), i = p.querySelector('#rc-i'), hist = [], busy = false;
-  function add(t, who) { var d = document.createElement('div'); d.className = 'rc-r ' + who; d.textContent = t; m.appendChild(d); m.scrollTop = m.scrollHeight; return d; }
+  function fill(d, t) { d.textContent = ''; String(t).split(/(https?:\/\/[^\s)]+)/).forEach(function (x, k) { if (k % 2) { var a = document.createElement('a'); a.href = x; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x; a.style.color = '#F4B749'; a.style.wordBreak = 'break-all'; d.appendChild(a); } else d.appendChild(document.createTextNode(x)); }); }
+  function add(t, who) { var d = document.createElement('div'); d.className = 'rc-r ' + who; fill(d, t); m.appendChild(d); m.scrollTop = m.scrollHeight; return d; }
   add('أهلًا بيك في ROUA أنا رؤى. اسألني عن خدماتنا وباقاتنا، أو قولي فكرة وأنا أكتبلك برومبت فيديو أو صورة جاهز.', 'a');
   b.onclick = function () { p.classList.toggle('o'); if (p.classList.contains('o')) i.focus(); };
   p.querySelector('#rc-x').onclick = function () { p.classList.remove('o'); };
-  p.querySelector('#rc-f').onsubmit = function (e) {
-    e.preventDefault(); var t = i.value.trim(); if (!t || busy) return; i.value = ''; busy = true;
+  function go(t) { if (!t || busy) return; i.value = ''; busy = true;
     add(t, 'u'); hist.push({ role: 'user', content: t }); var w = add('...', 'a');
     fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { var a = j.reply || 'معلش، حصلت مشكلة. جرّب تاني.'; w.textContent = a; hist.push({ role: 'assistant', content: a }); })
+      .then(function (j) { var a = j.reply || 'معلش، حصلت مشكلة. جرّب تاني.'; fill(w, a); hist.push({ role: 'assistant', content: a }); })
       .catch(function () { w.textContent = 'معلش، النت فصل. جرّب تاني.'; })
       .then(function () { busy = false; m.scrollTop = m.scrollHeight; });
-  };
+  }
+  p.querySelector('#rc-f').onsubmit = function (e) { e.preventDefault(); go(i.value.trim()); };
+  Array.prototype.forEach.call(p.querySelectorAll('#rc-q button'), function (x) { x.onclick = function () { go(x.textContent.replace('؟', '')); }; });
 })();
