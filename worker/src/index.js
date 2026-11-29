@@ -4,6 +4,7 @@ import { neon } from "@neondatabase/serverless";
 import { trSystem } from "./translate-prompt.js";
 import { PLAN_SYSTEM } from "./plan-prompt.js";
 import { handlePublic, handleAdmin } from "./site.js";
+import { handleChat, handleTelegram } from "./bot.js";
 import { handlePublish, advanceAll } from "./publish.js";
 
 const enc = new TextEncoder();
@@ -93,9 +94,11 @@ function aiErr(e) {
 export default {
   async scheduled(event, env) { const sql = neon(env.DATABASE_URL); await deadlineReminders(sql, env); await sql`delete from notifications where created_at < now() - interval '30 days'`; await sql`delete from sessions where expires_at < now()`; await sql`delete from login_attempts where at < now() - interval '1 day'`; try { if (env.META_PAGE_TOKEN) await advanceAll(sql, env); } catch (_) {} },
 
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     if (!p.startsWith("/api/")) return env.ASSETS ? env.ASSETS.fetch(req) : new Response("not found", { status: 404 });
+    if (p === "/api/chat" && req.method === "POST") return handleChat(req, env, neon(env.DATABASE_URL), json, (r, k, a, b) => rateLimited(r, k, a, b));
+    if (p.startsWith("/api/telegram/") && req.method === "POST") return handleTelegram(req, env, neon(env.DATABASE_URL), json, p, ctx);
     // Public (no login): Arabic -> short English for the prompt tool. Uses the Workers AI binding "AI". Nothing is stored.
     if (p === "/api/prompt/translate" && req.method === "POST") {
       if (!env.AI) return json({ error: "no_ai" }, 503);
