@@ -92,8 +92,8 @@ export async function handleChat(req, env, sql, json, rateLimited) {
 export function cleanUrls(t) {
   return String(t).replace(/[\u200E\u200F\u202A-\u202E]/g, "").replace(/https?:\/\/[A-Za-z0-9._~:\/?#@!$&'()*+,;=%-]+/g, u => {
     const m = u.match(/[.,;:!)\]]+$/); const tail = m ? m[0] : ""; const url = tail ? u.slice(0, -tail.length) : u;
-    return "\n" + url + "\n" + tail;
-  }).replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    return "\n" + url + "\n";
+  }).replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\(\n(https?:)/g, "\n$1").replace(/\n\)(?=\s|$)/g, "").replace(/\n{3,}/g, "\n\n").trim();
 }
 export function chunks(t, n = 3800) {
   const out = []; let cur = "";
