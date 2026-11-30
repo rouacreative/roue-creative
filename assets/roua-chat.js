@@ -10,6 +10,7 @@
     '.rc-r.a{background:#1b1710;color:#FEF6B5;align-self:flex-start;border:1px solid #2a2111}.rc-r.u{background:#F4B749;color:#0b0b0b;align-self:flex-end}' +
     '#rc-f{display:flex;gap:6px;padding:10px;border-top:1px solid #2a2111}#rc-i{flex:1;background:#15120b;color:#FEF6B5;border:1px solid #3a2e17;border-radius:12px;padding:10px;font:inherit;font-size:14px}' +
     '#rc-s{background:#F4B749;color:#0b0b0b;border:0;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer}';
+  css += '#rc-q{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}#rc-q button{background:#15120b !important;color:#F4B749 !important;border:1px solid #3a2e17 !important;border-radius:999px !important;padding:6px 12px !important;font:inherit;font-size:12.5px !important;cursor:pointer;min-height:0 !important;width:auto !important;box-shadow:none !important}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var b = document.createElement('button'); b.id = 'rc-b'; b.setAttribute('aria-label', 'تكلم مع رؤى'); b.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F4B749" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
   var p = document.createElement('div'); p.id = 'rc-p';
