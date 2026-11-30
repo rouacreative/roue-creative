@@ -1,5 +1,5 @@
 {
-  "version": "09bd5db03f09b3c6fa80",
+  "version": "fc0af7674b30216eb228",
   "core": [
     "app.js",
     "app.webmanifest",
@@ -15,7 +15,6 @@
     "brain-motion.js",
     "brain-ui.js",
     "brain.css",
-    "roua-theme.css",
     "brain.js",
     "brand.css",
     "delivery.js",
@@ -42,6 +41,8 @@
     "project.js",
     "pwa.js",
     "reliability.js",
+    "roua-nav.css",
+    "roua-theme.css",
     "story-launcher.js",
     "style.css",
     "sync-audio.js",
@@ -71,7 +72,7 @@
     "stories/packs/seedling.json",
     "stories/primitives.mjs"
   ],
-  "coreBytes": 2178891,
+  "coreBytes": 2194500,
   "optionalBytes": 11975788,
   "storyBytes": 189249
 }

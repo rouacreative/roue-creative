@@ -16,10 +16,10 @@ const mount=(tool,{title,chips,hello})=>{
   catch(e){wait.remove();say('bot','تعذر التنفيذ: '+(e.message||e))}
  }
  const panel=$('aside',{class:'brainPanel',hidden:'',dir:'rtl','aria-label':'المساعد الذكي'},
-  $('div',{class:'bHead'},$('b',null,'✨ '+title),badge,$('button',{type:'button',onclick:()=>toggle(false),'aria-label':'إغلاق'},'✕')),
+  $('div',{class:'bHead'},$('b',null,'✦ '+title),badge,$('button',{type:'button',onclick:()=>toggle(false),'aria-label':'إغلاق'},'✕')),
   log,$('div',{class:'bChips'},chips.map(c=>$('button',{type:'button',onclick:()=>send(c)},c))),
   $('form',{class:'bForm',onsubmit:e=>{e.preventDefault();send()}},input,$('button',{type:'submit',class:'bGo'},'إرسال')));
- const fab=$('button',{type:'button',class:'brainFab',onclick:()=>toggle(),'aria-label':'فتح المساعد الذكي'},'✨ المساعد');
+ const fab=$('button',{type:'button',class:'brainFab',onclick:()=>toggle(),'aria-label':'فتح المساعد الذكي'},'✦ المساعد');
  function toggle(v){const open=v==null?panel.hidden:v;panel.hidden=!open;fab.hidden=open;if(open)input.focus()}
  document.body.append(fab,panel);say('bot',hello);
  return{toggle,send};

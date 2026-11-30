@@ -2,8 +2,9 @@
 /* العقل المشترك لاستوديو الحركة: محرك الطبقات والحركة والقوالب. بلا واجهة، يعمل في أي لوحة رسم. */
 (()=>{
 const TAU=Math.PI*2,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t;
-const PAL={purple:'#6544ca',gold:'#f5b83d',ink:'#25233e',pale:'#f1edfc',rose:'#ef5b7b',mint:'#2fbf9b',sky:'#3a9cf0',white:'#ffffff'};
-const CONF=['#6544ca','#f5b83d','#ef5b7b','#2fbf9b','#3a9cf0','#ffffff'];
+/* هوية رؤى: أسود وذهبي. الأسماء القديمة (purple, ink) بقيت للتوافق مع المشاريع المحفوظة وصارت ذهبي وأبيض. */
+const PAL={purple:'#F4B749',gold:'#F4B749',ink:'#ffffff',black:'#0b0b0b',pale:'#FBF7EE',rose:'#ef5b7b',mint:'#2fbf9b',sky:'#3a9cf0',white:'#ffffff'};
+const CONF=['#F4B749','#ffffff','#FEF6B5','#AE6E1E','#ef5b7b','#2fbf9b'];
 const EASE={
  linear:t=>t,
  smooth:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
@@ -15,7 +16,7 @@ const EASE={
 const EASE_NAMES={smooth:'ناعم',out:'تباطؤ',back:'ارتداد',elastic:'مطاطي',bounce:'قفز',linear:'خطي'};
 const PRESETS={none:'بدون',fade:'ظهور تدريجي',up:'صعود',down:'هبوط',left:'من اليسار',right:'من اليمين',pop:'فرقعة',zoom:'تقريب',spin:'دوران',wipe:'مسح',stretch:'تمدد',drop:'سقوط',type:'كتابة حرف حرف',words:'كلمة كلمة'};
 const LOOPS={none:'بدون',float:'طفو',pulse:'نبض',wiggle:'اهتزاز',spin:'دوران مستمر'};
-const TYPES={text:'نص',shape:'شكل',lower:'شريط سفلي',counter:'عدّاد',bars:'أعمدة بيانية',ring:'حلقة نسبة',burst:'احتفال',wipe:'انتقال'};
+const TYPES={text:'نص',shape:'شكل',lower:'شريط سفلي',counter:'عدّاد',bars:'أعمدة بيانية',ring:'حلقة نسبة',burst:'احتفال',wipe:'انتقال',art:'شخصية / ستيكر'};
 const SHAPES={rect:'مستطيل',circle:'دائرة',star:'نجمة',spike:'انفجار',tri:'مثلث',arrow:'سهم',line:'خط'};
 let layers=[],uid=1;
 const STORE='rasm-motion-v1';
@@ -119,6 +120,7 @@ function drawBody(c,L,W,H,lt,s){
  switch(L.type){
   case'text':{const m=drawTextBlock(c,L,W,H,s,L.text,1,L.color);box.w=m.w+(L.bg?(L.size||.08)*H:0);box.h=m.h;break}
   case'shape':drawShape(c,L,W,H,lt);break;
+  case'art':{const r=(L.h||.4)*H/2;if(globalThis.RasmArt)RasmArt.draw(c,L.art,r,lt,L.color,L.color2);box.w=box.h=r*2;break}
   case'lower':{
    const w=L.w*W,h=L.h*H,rtl=L.rtl!==false;
    c.fillStyle=L.color;c.beginPath();c.roundRect(-w/2,-h/2,w,h,h*.14);c.fill();
@@ -187,14 +189,15 @@ function drawLayer(c,L,t,W,H,ui){
  const box=drawBody(c,L,W,H,lt,s);c.restore();
  L._box={cx,cy,w:box.w*s.sx,h:box.h*s.sy,rot:(L.rot||0)+s.r};
 }
-function draw(c,t,W,H,opt){
- if(!layers.length)return;
- for(const L of layers){L._box=null;drawLayer(c,L,t,W,H,opt&&opt.ui)}
+function draw(c,t,W,H,opt,list){
+ const layers_=list||layers;
+ if(!layers_.length)return;
+ for(const L of layers_){L._box=null;drawLayer(c,L,t,W,H,opt&&opt.ui)}
  if(opt&&opt.ui&&opt.selected){
-  const L=layers.find(l=>l.id===opt.selected);
+  const L=layers_.find(l=>l.id===opt.selected);
   if(L&&L._box){const b=L._box;c.save();c.translate(b.cx,b.cy);c.rotate(b.rot*Math.PI/180);
-   c.strokeStyle='#6544ca';c.lineWidth=3;c.setLineDash([10,7]);c.strokeRect(-b.w/2-10,-b.h/2-10,b.w+20,b.h+20);c.setLineDash([]);
-   c.fillStyle='#fff';c.strokeStyle='#6544ca';c.beginPath();c.rect(b.w/2+2,b.h/2+2,16,16);c.fill();c.stroke();c.restore()}
+   c.strokeStyle='#F4B749';c.lineWidth=3;c.setLineDash([10,7]);c.strokeRect(-b.w/2-10,-b.h/2-10,b.w+20,b.h+20);c.setLineDash([]);
+   c.fillStyle='#0b0b0b';c.strokeStyle='#F4B749';c.beginPath();c.rect(b.w/2+2,b.h/2+2,16,16);c.fill();c.stroke();c.restore()}
  }
 }
 

@@ -2,41 +2,54 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14112b">
-<title>رَسم | استوديو الحركة</title>
+<meta name="theme-color" content="#0b0b0b">
+<title>رُؤَى | استوديو الحركة</title>
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="motion-app.css">
 <link rel="stylesheet" href="brain.css">
+<link rel="stylesheet" href="roua-nav.css">
 <meta name="rasm-brain-endpoint" content="/api/brain">
 <link rel="icon" href="assets/app-icon-192.png">
 <header class="mTop">
-<a class="home" href="index.html" title="العودة لاختيار الأداة">‹ الرئيسية</a>
-<div class="logo"><i aria-hidden="true">✦</i><strong>استوديو الحركة</strong></div>
-<span class="sp"></span>
-<label class="tf">النسبة <select id="mRatio"></select></label>
-<label class="tf">الخلفية <select id="mBg"></select></label>
-<label class="tf">الصيغة <select id="mFormat"><option value="auto">تلقائي</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label>
-<label class="tf">المدة (ث) <input id="mDur" type="number" min="1" max="300" step="1" value="12"></label>
+<a class="home" href="/studio/" title="الاستوديو" aria-label="رجوع إلى الاستوديو">›</a>
+<a class="rLogo" href="/" title="ROUA"><img src="/assets/img/roua-lockup-gold.png" alt="ROUA رؤى"></a><nav class="rNav" aria-label="الاستوديو"><a href="/studio/">الاستوديو</a><a href="/studio/draw">السبورة</a><a href="/studio/motion" class=on>الحركة</a></nav>
 <button id="mExport" class="primary" type="button">تصدير الفيديو</button>
 </header>
 <main id="mApp" class="mApp" data-tab="templates">
-<nav class="mTabs"><button type="button" data-t="templates">القوالب</button><button type="button" data-t="layers">الطبقات</button><button type="button" data-t="props">الخصائص</button></nav>
-<section class="side c1"><h2>القوالب</h2><div id="mTpls" class="mTpls"></div>
-<h2 class="lh">الطبقات</h2><div id="mLayers" class="mLayers"></div></section>
-<section class="center">
-<div class="stageWrap"><canvas id="mBoard" width="1280" height="720"></canvas></div>
+<section class="stage"><div class="stageWrap"><canvas id="mBoard" width="1280" height="720"></canvas></div></section>
 <div class="transport"><button id="mPlay" type="button" aria-label="تشغيل أو إيقاف">▶︎</button><output id="mClock">0.0 / 12.0</output>
-<span class="sp"></span><button id="mSave" type="button">حفظ ملف</button><button id="mOpen" type="button">فتح ملف</button><button id="mClear" type="button" class="danger">مسح الكل</button></div>
-<div class="tlWrap"><b>الخط الزمني</b><div id="mTL" class="mTL"></div></div>
-<section id="mExportBox" class="exportBox" hidden aria-live="polite"><strong id="mProgLabel"></strong><progress id="mProg" max="100" value="0"></progress>
-
-<video id="mPreview" controls playsinline hidden></video><a id="mDownload" class="primary dl" hidden>تنزيل الفيديو</a></section>
+<input id="mScrub" type="range" min="0" max="1000" value="0" aria-label="شريط التشغيل" dir="ltr"></div>
+<div class="sheet" id="mSheet">
+<section class="panel pTpl" id="pTpl">
+<div class="tplHead"><input id="mSearch" type="search" placeholder="ابحث في القوالب…" aria-label="بحث في القوالب">
+<div class="seg" id="mWhere" role="group" aria-label="مكان الإضافة"><button type="button" data-w="end" class="on">في الآخر</button><button type="button" data-w="head">عند المؤشر</button></div></div>
+<div id="mCats" class="cats" role="tablist"></div>
+<div id="mTpls" class="mTpls"></div>
 </section>
-<section class="side c3"><h2>الخصائص</h2><div id="mProps" class="mProps"></div></section>
+<section class="panel pTl" id="pTl"><h2>الخط الزمني</h2><div class="tlWrap"><div id="mTL" class="mTL"></div></div></section>
+<div class="rightCol">
+<section class="panel pLay" id="pLay"><h2>الطبقات</h2><div id="mLayers" class="mLayers"></div></section>
+<section class="panel pProps" id="pProps"><h2>تعديل الطبقة</h2><div id="mProps" class="mProps"></div></section>
+<section class="panel pProj" id="pProj"><h2>المشروع</h2>
+<div class="pGrp"><b>المقاس</b><div id="mRatios" class="chips"></div></div>
+<div class="pGrp"><b>الخلفية</b><div id="mBgs" class="swatches"></div></div>
+<div class="pGrp"><b>المدة (ثانية)</b><div class="stepper"><button type="button" id="mDurMinus" aria-label="أنقص">−</button><input id="mDur" type="number" min="1" max="300" step="1" value="12" aria-label="مدة المشروع"><button type="button" id="mDurPlus" aria-label="زِد">+</button></div></div>
+<div class="pGrp"><b>الملف</b><div class="row"><button id="mSave" type="button">حفظ ملف</button><button id="mOpen" type="button">فتح ملف</button><button id="mClear" type="button" class="danger">مسح الكل</button></div></div>
+</section>
+</div>
+</div>
+<nav class="mTabs" id="mTabs" aria-label="أقسام الأداة"><button type="button" data-t="templates"><i>✦</i>القوالب</button><button type="button" data-t="layers"><i>☰</i>الطبقات</button><button type="button" data-t="props"><i>✎</i>تعديل</button><button type="button" data-t="project"><i>⚙</i>المشروع</button></nav>
 </main>
+<section id="mExportBox" class="exportBox" hidden aria-live="polite" role="dialog" aria-label="تصدير الفيديو">
+<div class="exHead"><strong id="mProgLabel"></strong><button type="button" id="mExportClose" aria-label="إغلاق">✕</button></div>
+<label class="fmt">الصيغة <select id="mFormat"><option value="auto">تلقائي</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label>
+<progress id="mProg" max="100" value="0"></progress>
+<video id="mPreview" controls playsinline hidden></video><a id="mDownload" class="primary dl" hidden>تنزيل الفيديو</a></section>
 <div id="motionToast" role="status"></div>
 <script src="offline-export.js"></script>
+<script src="motion-art.js"></script>
 <script src="motion-core.js"></script>
+<script src="motion-templates.js"></script>
 <script src="brain.js"></script>
 <script src="brain-ui.js"></script>
 <script src="motion-app.js"></script>

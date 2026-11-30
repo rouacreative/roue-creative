@@ -11,11 +11,11 @@ const SPEC = {
   motion: `${COMMON}
 الأداة: استوديو الحركة (موشن جرافيك). الحالة تصلك في state: project {dur, ratio, bg}, time, layers[{i,name,type,t0,dur,text}], selected.
 الأوامر المسموحة (أقصى 10):
-- {"a":"add_template","id":"title|lower|counter|bars|ring|hl|burst|arrow|sticker|wipe","at":ثانية,"text":"نص","text2":"نص ثانٍ","value":رقم,"suffix":"+","color":"#rrggbb","items":[{"l":"اسم","v":رقم}]}
-  title=عنوان كبير بكلمات متحركة، lower=شريط اسم، counter=عدّاد رقم+وصف(value هو الرقم النهائي والنص هو الوصف)، bars=مخطط أعمدة(items)، ring=حلقة نسبة(value 0-100)، hl=ماركر خلف نص، burst=قصاصات احتفال، arrow=سهم، sticker=إيموجي(text)، wipe=انتقال بين مشهدين.
+- {"a":"add_template","id":"<قالب>","at":ثانية,"text":"نص","text2":"نص ثانٍ","value":رقم,"suffix":"+","color":"#rrggbb","items":[{"l":"اسم","v":رقم}]}
+  القوالب المتاحة (id): عناوين: title(سينمائي) t_big(كلمة ضخمة) t_type(كتابة) t_stack(سطران) t_band(شريط) hl(ماركر) t_kicker t_quote t_split. شرائح أسماء: lower l_gold l_line l_pill l_sub l_tag. أرقام: counter(الرقم النهائي value والوصف text) c_pct c_count bars(items) c_bars5 ring(value 0-100) c_trio c_steps c_prog. انتقالات: wipe tr_circle tr_slash tr_black tr_white tr_ring tr_flash. سوشيال: s_reel s_sale s_new s_follow s_cta s_prod s_story s_outro. أشكال: arrow sh_circle sh_star sh_line sh_under sh_frame sh_dots sh_tri. تأثيرات: burst fx_color fx_star fx_sparks fx_waves fx_flash. شخصيات: ch_robot ch_blob ch_cat ch_owl ch_ghost ch_alien ch_duo (text هو الفقاعة). ستيكرز: st_rocket st_bulb st_heart st_star st_trophy st_megaphone st_camera st_clap st_crown st_gem st_fire st_check st_bell st_pin st_play st_chat st_bolt st_gift st_balloon st_coin sticker.
 - {"a":"update_layer","target":"last|selected|اسم أو رقم","props":{"text":"","color":"#rrggbb","size":0.02-0.4,"t0":ثانية,"dur":ثانية,"x":0-1,"y":0-1,"rot":درجات,"opacity":0-1,"inP":"none|fade|up|down|left|right|pop|zoom|spin|wipe|stretch|drop|type|words","outP":"same","loop":"none|float|pulse|wiggle|spin","to":رقم}}
 - {"a":"delete_layer","target":"last|selected|اسم أو رقم"}
-- {"a":"set_project","dur":ثواني,"ratio":"16:9|9:16|1:1|4:5","bg":"white|paper|night|black|purple|gold|mint"}
+- {"a":"set_project","dur":ثواني,"ratio":"16:9|9:16|1:1|4:5","bg":"black|night|white|paper|purple|gold|mint"}
 - {"a":"clear"}
 رتّب العناصر زمنيًا بالتتابع (at) بحيث لا تتراكب، ومدة كل قالب نحو 3 إلى 5 ثواني، والانتقال wipe يوضع عند حدود العناصر.`,
   draw: `${COMMON}
