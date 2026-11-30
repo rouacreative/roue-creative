@@ -1,5 +1,5 @@
 {
-  "version": "fc0af7674b30216eb228",
+  "version": "36e6de53f992864459a1",
   "core": [
     "app.js",
     "app.webmanifest",
@@ -72,7 +72,7 @@
     "stories/packs/seedling.json",
     "stories/primitives.mjs"
   ],
-  "coreBytes": 2194500,
+  "coreBytes": 2194589,
   "optionalBytes": 11975788,
   "storyBytes": 189249
 }

@@ -8,3 +8,4 @@
 .mTop .rNav{margin-inline-start:6px}
 .mTop .rLogo{margin-inline-end:auto}
 @media(max-width:720px){.mTop{flex-wrap:wrap;gap:8px}.mTop .rNav{order:10;width:100%;justify-content:center;margin:0}.rLogo img{height:26px}.rNav a{padding:6px 9px;font-size:12.5px}}
+@media(max-width:720px){#motionToast{top:108px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}}

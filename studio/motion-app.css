@@ -81,7 +81,7 @@ input,select,textarea{background:#0f0d08;color:var(--ink);border:1px solid var(-
 .exportBox progress{width:100%;accent-color:var(--gold)}.exportBox video{width:100%;border-radius:10px;max-height:34dvh;background:#000}
 .fmt{font-size:13px;color:var(--dim);display:flex;gap:8px;align-items:center}
 .dl{text-decoration:none;text-align:center;padding:12px;border-radius:12px;font-weight:800}
-#motionToast{position:fixed;inset-inline-start:50%;top:64px;transform:translateX(-50%) translateY(-10px);background:var(--gold);color:#0b0b0b;font-weight:800;border-radius:20px;padding:6px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
+#motionToast{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-10px);background:var(--gold);color:#0b0b0b;font-weight:800;border-radius:20px;padding:6px 16px;opacity:0;pointer-events:none;transition:.25s;z-index:90;white-space:nowrap}
 #motionToast.on{opacity:1;transform:translateX(-50%)}
 /* المساعد فوق شريط الأقسام */
 .stage{position:relative}
