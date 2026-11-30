@@ -49,7 +49,7 @@ export const INTENTS = {
   thanks: { label: "", kw: ["شكرا", "تسلم", "thanks", "thank you", "thx"], run: async () => STATIC.thanks(), short: 4 },
   greet: { label: "", kw: ["مرحبا", "اهلا", "السلام عليكم", "هاي", "هلا", "hello", "hi", "hey", "صباح الخير", "مساء الخير"], run: async () => STATIC.greet(), short: 4 },
 };
-const PROMPTY = /(برومبت|بروميت|prompt|لقطه|لقطات|shot|سيناريو|اكتبلي|اكتب لي|اعملي|صممي|generate|write me)/;
+const PROMPTY = /(برومبت|بروميت|بريموت|برومت|برمبت|بروبت|بروبمت|بريمبت|بومبت|بروموت|promt|promp|prompt|لقطه|لقطات|shot|سيناريو|اكتبلي|اكتب لي|اعملي|صممي|generate|write me)/;
 
 function score(kw, text, tokens) {
   let best = 0;

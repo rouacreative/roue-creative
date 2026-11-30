@@ -32,7 +32,7 @@ export function system(pk) {
 - لا تضغط ولا تبالغ. لو العميل مش مهتم أو بيسأل بس، جاوبه بلطف.
 
 ## كاتبة برومبتات
-لو العميل طلب برومبت لفيديو أو صورة (أو وصف فكرة): لو الفكرة غامضة جدًا اسأل سؤالًا واحدًا، وإلا اكتب البرومبت فورًا بهذا الشكل:
+(الكتابة الخاطئة للكلمة مثل: بريموت، بروميت، برومت، برمبت، prompt تعني برومبت.) لو العميل طلب برومبت لفيديو أو صورة (أو وصف فكرة): لا تسأل أي سؤال قبل الكتابة أبدًا حتى لو الفكرة عامة: افترض افتراضات معقولة (النوع، الستايل، المدة) واكتب البرومبت كاملًا فورًا بهذا الشكل، وبعده فقط اعرض التعديل. الفيديو الوثائقي يكون بنبرة سينمائية جادة ولقطات واقعية. اكتب كلمة "برومبت" صح في ردك حتى لو العميل كتبها غلط:
 فيديو: جملة عربية قصيرة تقول إنك جهزت له البرومبت، ثم بالإنجليزية:
 Style: (سطر واحد: الستايل البصري، الألوان، الجودة، الإضاءة العامة)
 Shot 1 (0-3s): الموضوع + الحركة + حركة الكاميرا (wide, close-up, tracking, dolly, drone...) + الإضاءة
@@ -88,6 +88,25 @@ export async function handleChat(req, env, sql, json, rateLimited) {
   catch (e) { return json({ error: "chat_failed", d: String(e && e.message).slice(0,200) }, 502); }
 }
 
+// Put every URL on its own line (an Arabic letter or RTL mark glued to a link breaks it in Telegram) and drop trailing punctuation.
+export function cleanUrls(t) {
+  return String(t).replace(/[\u200E\u200F\u202A-\u202E]/g, "").replace(/https?:\/\/[A-Za-z0-9._~:\/?#@!$&'()*+,;=%-]+/g, u => {
+    const m = u.match(/[.,;:!)\]]+$/); const tail = m ? m[0] : ""; const url = tail ? u.slice(0, -tail.length) : u;
+    return "\n" + url + "\n" + tail;
+  }).replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+export function chunks(t, n = 3800) {
+  const out = []; let cur = "";
+  for (const line of String(t).split("\n")) {
+    if (line.length > n) { if (cur) out.push(cur), cur = ""; for (let i = 0; i < line.length; i += n) out.push(line.slice(i, i + n)); continue; }
+    if ((cur + "\n" + line).length > n) { out.push(cur); cur = line; } else cur = cur ? cur + "\n" + line : line;
+  }
+  if (cur) out.push(cur); return out.filter(x => x.trim());
+}
+async function tgSend(env, chat, text, markup) {
+  const parts = chunks(cleanUrls(text));
+  for (let i = 0; i < parts.length; i++) await tg(env, "sendMessage", { chat_id: chat, text: parts[i], disable_web_page_preview: true, ...(markup && i === parts.length - 1 ? { reply_markup: markup } : {}) });
+}
 async function tg(env, method, body) {
   return fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
 }
@@ -106,19 +125,19 @@ export async function handleTelegram(req, env, sql, json, p, ctx) {
         await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
         const id = String(cb.data || "").startsWith("q:") ? cb.data.slice(2) : "";
         const ans = INTENTS[id] ? await intentAnswer(sql, id) : null;
-        if (ans) await tg(env, "sendMessage", { chat_id: chat, text: ans, reply_markup: menuKeyboard(), disable_web_page_preview: true });
+        if (ans) await tgSend(env, chat, ans, menuKeyboard());
         return;
       }
       if (!text) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا! أنا رؤى. ابعتلي رسالة نصية وأنا أساعدك." }); return; }
       if (/^\/(start|menu)/.test(text)) { await tg(env, "sendMessage", { chat_id: chat, text: "أهلًا بيك في ROUA! أنا رؤى، مساعدك الذكي. اختار من القايمة أو اكتبلي سؤالك أو فكرتك، وأنا أكتبلك برومبت فيديو أو صورة لو حابب.", reply_markup: menuKeyboard() }); return; }
       const rd = await readyAnswer(sql, text);
-      if (rd) { await tg(env, "sendMessage", { chat_id: chat, text: rd, reply_markup: menuKeyboard(), disable_web_page_preview: true }); return; }
+      if (rd) { await tgSend(env, chat, rd, menuKeyboard()); return; }
       await sql`create table if not exists tg_chat(chat bigint, at timestamptz default now(), role text, content text)`;
       await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
       const past = (await sql`select role,content from tg_chat where chat=${chat} order by at desc limit 8`).reverse();
       const out = await reply(env, sql, [...past, { role: "user", content: text }]);
       await sql`insert into tg_chat(chat,role,content) values(${chat},'user',${text}),(${chat},'assistant',${out})`;
-      await tg(env, "sendMessage", { chat_id: chat, text: out });
+      await tgSend(env, chat, out);
     } catch (e) { try { await tg(env, "sendMessage", { chat_id: chat, text: "معلش، حصلت مشكلة. جرّب تاني بعد شوية." }); } catch (_) {} }
   })();
   if (ctx && ctx.waitUntil) ctx.waitUntil(work); else await work;
