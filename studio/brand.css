@@ -1,7 +1,7 @@
 @font-face{font-family:Rasm;src:url(assets/NotoSansArabic-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:Rasm;src:url(assets/NotoSansArabic-Bold.ttf) format("truetype");font-display:swap;font-weight:700}
-:root{--ink:#25233e;--dim:#a9a3cf;--purple:#6544ca;--gold:#f5b83d;--night:#14112b;--night2:#1b1832;--line:#35306a}
+:root{--ink:#15120b;--dim:#b9a77a;--purple:#f4b749;--gold:#f5b83d;--night:#0b0b0b;--night2:#15120b;--line:#3a2e17}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:16px/1.6 Rasm,Tahoma,sans-serif;background:var(--night);color:#f1edfc}
+body{margin:0;font:16px/1.6 Rasm,Tahoma,sans-serif;background:var(--night);color:#fef6b5}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}

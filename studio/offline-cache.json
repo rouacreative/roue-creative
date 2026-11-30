@@ -1,5 +1,5 @@
 {
-  "version": "a653068e5a873c354cf8",
+  "version": "09bd5db03f09b3c6fa80",
   "core": [
     "app.js",
     "app.webmanifest",
@@ -15,6 +15,7 @@
     "brain-motion.js",
     "brain-ui.js",
     "brain.css",
+    "roua-theme.css",
     "brain.js",
     "brand.css",
     "delivery.js",
