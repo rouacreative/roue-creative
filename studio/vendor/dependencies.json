@@ -1,0 +1,32 @@
+{
+  "paper": {
+    "version": "0.17.0",
+    "license": "MIT",
+    "file": "paper-core.js",
+    "source": "node_modules/paper/dist/paper-core.min.js",
+    "bytes": 311756,
+    "sha256": "5858c1946e0674c49cc933a8857d547c44da83e403c90945a25996f7a80e1baf"
+  },
+  "onnxRuntime": {
+    "version": "1.23.2",
+    "license": "MIT",
+    "optionalInferenceOnly": true,
+    "files": [
+      {
+        "file": "ort.wasm.min.js",
+        "bytes": 49926,
+        "sha256": "c6bc9f8e1d0ecc3983a57910e6a30b2230a512bcd2e0207cd64306459c3de7b4"
+      },
+      {
+        "file": "ort-wasm-simd-threaded.mjs",
+        "bytes": 20321,
+        "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+      },
+      {
+        "file": "ort-wasm-simd-threaded.wasm",
+        "bytes": 11905541,
+        "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+      }
+    ]
+  }
+}

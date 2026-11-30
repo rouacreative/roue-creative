@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رَسم">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b1832">
+<meta name="description" content="حوّل صورك إلى فيديو وايت بورد، واضبط الرسم والتعليق الصوتي ثم صدّر الفيديو.">
+<title>رَسم | استوديو الوايت بورد</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brain.css">
+<meta name="rasm-brain-endpoint" content="/api/brain">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<header>
+<button id="mobileMenu" class="mobileOnly menuButton" aria-label="فتح القائمة الجانبية" aria-controls="mobileDrawer" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+<a class="homeLink" href="index.html" title="العودة لاختيار الأداة" style="color:#6544ca;font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap">‹ الرئيسية</a>
+<div class="logo">
+<i aria-hidden="true">✎</i>
+<strong>رَسم</strong>
+</div>
+<span class="divider">
+</span>
+<span>استوديو الوايت بورد</span>
+<button id="projectMenu" aria-haspopup="dialog">إدارة المشروع</button>
+<button id="sceneAddImages" type="button" class="addImagesBtn">＋ إضافة صور</button>
+<button id="export" class="primary">تصدير الفيديو</button>
+</header>
+<div class="appUpdateBar"><button id="appUpdate" type="button">التحقق من تحديث التطبيق</button><span id="appUpdateStatus" role="status"></span></div>
+<main>
+<section class="intro">
+<div>
+<small>استوديو الرسم</small>
+<h1 id="titleView">مشروع وايت بورد</h1>
+<span id="saveState" role="status">
+</span>
+</div>
+<div class="actions"><button id="storyOpen">إنشاء قصة بالنص</button><button id="addFiles">استيراد صور أو صوت</button></div>
+</section>
+<section class="startGuide" id="startGuide">
+<div>
+<h2>حوّل صورك إلى قصة مرسومة</h2>
+<p>ارفع صورك بالترتيب، أضف تعليقك الصوتي، ثم عاين الفيديو وصدّره.</p>
+</div>
+<div class="actions">
+<button id="startImport" class="primary">اختيار الصور</button>
+<button id="sampleProject">تجربة مثال</button>
+</div>
+</section>
+<section id="operationStatus" class="operationStatus" hidden aria-live="polite">
+<div>
+<strong id="operationText">جارٍ تنفيذ العملية…</strong>
+<small id="operationPercent">0%</small>
+<progress id="operationProgress" max="100" value="0">
+</progress>
+</div>
+</section>
+<section id="batchStatus" class="batchStatus" hidden aria-live="polite">
+<div class="batchInfo">
+<strong id="batchLabel">جاري تجهيز الصور…</strong>
+<span id="batchCount">0 / 0</span>
+<progress id="batchProgress" max="1" value="0">
+</progress>
+</div>
+<button id="batchCancel" type="button">إلغاء المعالجة</button>
+</section>
+<section id="exportPanel" class="exportPanel" hidden aria-live="polite">
+<div class="exportInfo">
+<strong id="exportLabel">تجهيز التصدير…</strong>
+<span>
+<output id="exportPercent">0%</output> · <small id="exportElapsed">0 / 0 ثانية</small>
+</span>
+<progress id="exportProgress" max="100" value="0">
+</progress>
+</div>
+<video id="exportPreview" controls playsinline preload="metadata" hidden aria-label="معاينة الفيديو المُصدّر">
+</video>
+<p id="exportError" class="exportError" role="alert" hidden></p>
+<p id="exportDeliveryStatus" class="exportDeliveryStatus" hidden></p>
+<button id="exportShare" class="primary" type="button" hidden>حفظ أو مشاركة الفيديو</button>
+<a id="exportViewer" class="downloadButton" target="_blank" rel="noopener" hidden>فتح الفيديو في نافذة للحفظ</a>
+<details id="exportDiagnosticPanel" class="exportDiagnosticPanel" hidden>
+<summary>سجل التصدير · delivery-2 · بدون صور أو صوت</summary>
+<p>لو لم يظهر الحفظ: افتح السجل وصوّره أو انسخه وأرسله. يوضح هل تكوّن الملف وأين توقف التسليم.</p>
+<p id="exportDiagnosticSummary" dir="ltr"></p>
+<textarea id="exportDiagnosticText" dir="ltr" rows="10" readonly aria-label="سجل مراحل التصدير"></textarea>
+<button id="exportCopyDiagnostics" type="button">نسخ سجل التصدير</button>
+<span id="exportCopyStatus" role="status"></span>
+</details>
+<button id="exportDiagnostics" type="button" hidden>تنزيل تقرير التوافق، بدون صور أو صوت</button>
+<button id="exportCancel" type="button">إلغاء التصدير</button>
+<a id="exportDownload" class="primary downloadButton" hidden download>تنزيل الفيديو</a>
+<button id="exportClose" type="button" hidden>إخفاء</button>
+</section>
+<nav class="workflow" aria-label="مراحل إنشاء الفيديو">
+<button id="flowImages">الصور <small id="stepImages">ابدأ هنا</small>
+</button>
+<button id="flowAudio">التعليق الصوتي <small id="stepAudio">اختياري</small>
+</button>
+<button id="flowPreview">المعاينة <small id="stepPreview">مراجعة الفيديو</small>
+</button>
+</nav>
+<div class="grid">
+<section class="studio">
+<div class="panelhead">
+<h2>لوحة المعاينة</h2>
+<button id="editSceneMobile" class="mobileOnly">إعدادات المشهد</button>
+<div class="scenePicker"><button id="scenePrev" type="button" aria-label="المشهد السابق">›</button><select id="sceneSelect" aria-label="اختيار المشهد"></select><button id="sceneNext" type="button" aria-label="المشهد التالي">‹</button></div>
+<span id="meta">
+</span>
+</div>
+<div class="stage">
+<div id="emptyBoard" class="emptyBoard">
+<span aria-hidden="true">✎</span>
+<h2>صورك هي بداية الفيديو</h2>
+<p>اسحب الصور هنا أو اخترها من جهازك.<br>الأرقام في أسماء الملفات تحدّد ترتيبها.</p>
+<button id="emptyImport">إضافة صور</button>
+</div>
+<canvas id="board" width="960" height="540">
+</canvas>
+</div>
+<div class="quickBar" id="quickBar" aria-label="ضبط سريع للمشهد المحدد">
+<label>السرعة<select id="qSpeed"></select></label>
+<button id="qSpeedAll" type="button" title="تطبيق السرعة على كل المشاهد">للكل</button>
+<label>المدة (ث)<input id="qDuration" type="number" min="1" max="180" step=".1"></label>
+<label>حجم اليد<input id="qHandSize" type="range" min="55" max="160"></label>
+<label>اليد<select id="qSide"></select></label>
+<label>الثبات<input id="qHold" type="range" min="0" max="70"></label>
+</div>
+<div class="transport">
+<button id="play" aria-label="تشغيل أو إيقاف">▶︎</button>
+<output id="clock">
+</output>
+<input id="seek" type="range" min="0" value="0" step=".01" aria-label="موضع التشغيل">
+</div>
+<details class="sceneList engineDiagnostics" id="engineDiagnosticsPanel" hidden>
+<summary>تشخيص محرك الرسم</summary>
+<pre id="engineDiagnosticsText">لم يتم تحليل المشهد بعد.</pre>
+<button id="downloadEngineDiagnostics" type="button">تنزيل تقرير المحرك JSON</button>
+</details>
+<section class="timelinePanel">
+<div class="timelineToolbar">
+<div>
+<h2>الخط الزمني</h2>
+<small>اضغط ▶ لسماع التسجيل مع الصور. اضغط على الموجة أو المسطرة للانتقال، واسحب حافة المشهد لضبط مدته.</small>
+</div>
+<div class="timelineTools">
+<output id="timelineTotal">00:00</output>
+<button id="zoomOut" type="button" aria-label="تصغير الخط الزمني">−</button>
+<button id="zoomIn" type="button" aria-label="تكبير الخط الزمني">＋</button>
+<button id="zoomFit" type="button">ملاءمة</button>
+</div>
+</div>
+<div id="timelineScroll" class="timelineScroll">
+<div id="timelineContent" class="timelineContent">
+<div id="timelineRuler" class="timelineRuler">
+</div>
+<div id="timelineVideoTrack" class="timelineVideoTrack">
+</div>
+<div id="timelineAudioTrack" class="timelineAudioTrack" hidden>
+</div>
+<div id="timelinePlayhead" class="timelinePlayhead">
+</div>
+</div>
+</div>
+</section>
+<details class="sceneList">
+<summary>عرض قائمة المشاهد <span id="count">
+</span>
+</summary>
+<div id="cards">
+</div>
+</details>
+<section class="audioLane" id="audioSection">
+<div>
+<h3>التعليق الصوتي</h3>
+<small id="audioInfo">لم يُضف تسجيل بعد</small>
+</div>
+<button id="audioPick">إضافة تسجيل</button>
+<button id="audioClear" hidden>إزالة الصوت</button>
+<div id="previewAudioPanel" class="previewAudioPanel" hidden>
+<label for="previewAudio">مشغل التسجيل · سماع الصوت أثناء ترتيب الصور</label>
+<audio id="previewAudio" controls preload="auto" playsinline aria-label="سماع التسجيل الصوتي"></audio>
+<p id="previewAudioStatus" role="status" aria-live="polite">أضف تسجيلًا لسماعه مع الصور.</p>
+<small>معاينة الصوت 2 · إذا لم تسمع، ارفع صوت الوسائط وتأكد من مخرج السماعة أو البلوتوث.</small>
+</div>
+<div class="audioAdvice">
+<span id="audioMatch">
+</span>
+<button id="syncAudio" hidden>ضبط ثواني المشاهد على التسجيل</button>
+<button id="fitAudio" hidden>مطابقة الفيديو مع مدة التسجيل</button>
+</div>
+<input type="file" multiple accept=".mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.weba,audio/*" id="soundFile" hidden>
+</section>
+<div class="edit">
+<button id="earlier">تقديم المشهد</button>
+<button id="later">تأخير المشهد</button>
+<button id="undoRemove" disabled>استعادة المحذوف</button>
+<button id="copy">تكرار</button>
+<button id="remove">حذف المشهد</button>
+</div>
+</section>
+<aside id="inspector">
+<h2 id="inspectorTitle">خصائص المشهد</h2>
+<nav class="sections" aria-label="إعدادات المشروع">
+<button id="open-scene" aria-controls="pane-scene" aria-pressed="true">المشهد</button>
+<button id="open-timing" aria-controls="pane-timing" aria-pressed="false">التوقيت</button>
+<button id="open-hand" aria-controls="pane-hand" aria-pressed="false">اليد</button>
+<button id="open-video" aria-controls="pane-video" aria-pressed="false">التصدير</button>
+</nav>
+<section class="group" id="pane-scene" aria-labelledby="open-scene">
+<label>اسم المشهد<input id="sceneName" maxlength="120">
+</label>
+<label>أسلوب الرسم<select id="style">
+<option value="original">ألوان الصورة الأصلية</option>
+<option value="ink">قلم تحديد أسود</option>
+<option value="color">خطوط بألوان الصورة</option>
+<option value="fill">خطوط ثم الصورة الأصلية</option>
+</select>
+</label>
+<label>كشف الصورة<select id="revealMode"><option value="direct">ألوان المصدر · مرور واحد</option><option value="outline-color">حدود أولًا ثم ألوان · تجريبي</option></select></label>
+<button id="allOutline">تطبيق الحدود ثم ألوان المصدر على كل المشاهد</button>
+<label>طريقة حركة اليد<select id="motionStyle">
+<option value="smart">مسارات رئيسية · حركة هادئة</option>
+<option value="contour">تفاصيل دقيقة · تتبّع الحدود</option>
+</select>
+</label>
+<label>اتجاه ترتيب العناصر<select id="elementDirection">
+<option value="rtl">من اليمين إلى الشمال</option>
+<option value="ltr">من الشمال إلى اليمين</option>
+</select>
+</label>
+<button id="elementEdit">مراجعة عناصر الصورة</button>
+<button id="zoneEdit">تحديد مناطق الرسم بنفسي</button>
+<details>
+<summary>خيارات المظهر</summary>
+<label>سُمك الخط<select id="weight">
+<option value="1">رفيع</option>
+<option value="1.4">متوسط</option>
+<option value="2.3">عريض</option>
+</select>
+</label>
+<label>لون خلفية اللوحة<input id="paper" type="color" value="#ffffff">
+</label>
+<label>انتقال نهاية المشهد<select id="transition">
+<option value="cut">قطع مباشر</option>
+<option value="fade">تلاشي إلى خلفية اللوحة</option>
+</select>
+</label>
+<button id="allOriginal">تطبيق ألوان المصدر بمرور واحد على كل المشاهد</button>
+</details>
+</section>
+<section class="group" id="pane-timing" aria-labelledby="open-timing" hidden>
+<label>مدة المشهد على الخط الزمني (ثانية)<input id="duration" type="number" min="1" max="180" step=".1" value="6">
+</label>
+<label>سرعة الرسم<select id="speed">
+<option value="0.1">بطيئة جدًا · 0.1×</option>
+<option value="0.15">بطيئة جدًا · 0.15×</option>
+<option value="0.2">بطيئة · 0.2×</option>
+<option value="0.25">ربع السرعة · 0.25×</option>
+<option value="0.35">هادئة · 0.35×</option>
+<option value="0.5">نصف السرعة · 0.5×</option>
+<option value="0.75">هادئة نسبيًا · 0.75×</option>
+<option value="1">السرعة الأصلية · 1×</option>
+</select>
+</label>
+<small id="speedHint">إبطاء الرسم يزيد مدة المشهد. يمكنك تعديل مدته من المخطط الزمني.</small>
+<p id="sceneTime">
+</p>
+<label>فترة الثبات بعد الرسم (%)<input id="hold" type="range" min="0" max="70" value="18">
+<output id="holdValue">18%</output>
+</label>
+<button id="allSpeed">تطبيق السرعة على كل المشاهد</button>
+</section>
+<section class="group" id="pane-hand" aria-labelledby="open-hand" hidden>
+<div id="hands">
+</div>
+<label>اليد داخل الصورة الأصلية<select id="sourceHand">
+<option value="auto">إظهار اليد مع التنبيه عند الاشتباه</option>
+<option value="detect">إخفاء اليد تلقائيًا عند الاشتباه</option>
+<option value="present">الصورة تتضمّن يدًا</option>
+<option value="clean">الصورة خالية من يد التصوير</option>
+</select>
+</label>
+<small id="handState">
+</small>
+<label>حجم اليد<input id="handSize" type="range" min="55" max="160" value="100">
+<output id="sizeValue">100%</output>
+</label>
+<details>
+<summary>يد مخصصة من صورة PNG</summary>
+<input type="file" accept="image/png" id="handFile">
+<label>موضع سنّ القلم داخل الصورة (%)</label>
+<div class="coords">
+<label>أفقي<input id="tipX" type="number" min="0" max="100" value="5">
+</label>
+<label>رأسي<input id="tipY" type="number" min="0" max="100" value="88">
+</label>
+</div>
+<button id="useHand" disabled>تطبيق اليد المخصصة</button>
+</details>
+<label>اتجاه اليد<select id="side">
+<option value="1">اليد اليمنى</option>
+<option value="-1">اليد اليسرى</option>
+</select>
+</label>
+</section>
+<section class="group" id="pane-video" aria-labelledby="open-video" hidden>
+<label>أبعاد اللوحة<select id="ratio">
+<option value="1.7777778">أفقي · 16:9</option>
+<option value=".5625">رأسي · 9:16</option>
+<option value="1">مربع · 1:1</option>
+</select>
+</label>
+<label>دقة التصدير<select id="quality">
+<option value="1280">720p HD</option>
+<option value="1920">1080p Full HD</option>
+</select>
+</label>
+<label>صيغة الملف<select id="exportFormat">
+<option value="auto">تلقائي · حسب دعم المتصفح</option>
+<option value="mp4">MP4</option>
+<option value="webm">WebM</option>
+</select>
+</label>
+<details>
+<summary>توافق التصدير</summary>
+<label>محرك التصدير<select id="exportEngine">
+<option value="auto">تلقائي · دقيق إن دعمه المتصفح</option>
+<option value="live">متوافق · تسجيل في الوقت الحقيقي</option>
+</select>
+</label>
+<p>التصدير الدقيق يعالج كل إطار. عند تعذّر الترميز قد يُستخدم التسجيل المتوافق بالدقة المختارة؛ تظهر الطريقة في حالة التصدير. التسجيل المتوافق يتطلب إبقاء الصفحة في المقدمة، وقد تقل سلاسة الحركة حسب أداء الجهاز.</p>
+</details>
+</section>
+</aside>
+</div>
+<div id="msg" aria-live="polite" role="status">
+</div>
+<a id="download" hidden>تنزيل الفيديو</a>
+<input id="files" type="file" multiple accept="image/*,audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.weba" hidden>
+</main>
+<dialog id="mobileDrawer" aria-labelledby="drawerTitle">
+<div class="drawerHeader"><div><h2 id="drawerTitle">مساحة العمل</h2><small id="drawerProjectName">مشروع وايت بورد</small></div><button id="drawerClose" aria-label="إغلاق القائمة الجانبية">إغلاق ✕</button></div>
+<div class="drawerScroll">
+<nav class="drawerNav" aria-label="أدوات المشروع">
+<button id="drawerProject">إدارة المشروع</button>
+<button id="drawerImport">استيراد صور أو صوت</button>
+<button id="drawerAudio">التعليق الصوتي</button>
+<button id="drawerExportOptions">إعدادات التصدير</button>
+</nav>
+<div id="drawerContent"></div>
+</div>
+<div class="drawerFooter"><button id="drawerDone">العودة للمعاينة</button><button id="drawerExport" class="primary">تصدير الفيديو</button></div>
+</dialog>
+<dialog id="zoneDialog">
+<h2>ترتيب مناطق الرسم</h2>
+<p>حدّد مناطق المشهد بالترتيب الذي تريد رسمها به. يمكن فصل أجزاء من نفس الرسم. عند تداخل المناطق، تكون الأولوية للمنطقة الأولى، وتُرسم التفاصيل خارجها في النهاية. اضغط على منطقة مرسومة لتحويلها بين «رسم باليد» و«ظهور كامل» بدون رسم (إطار متقطع ذهبي).</p>
+<canvas id="zoneBoard" aria-label="تحديد مناطق الرسم">
+</canvas>
+<div class="actions">
+<button id="zoneUndo">تراجع عن منطقة</button>
+<button id="zoneClear">مسح كل المناطق</button>
+<button id="zoneSave">تطبيق الترتيب</button>
+<button id="zoneClose">إلغاء</button>
+</div>
+</dialog>
+<dialog id="syncDialog">
+<h2>ضبط ثواني المشاهد على التسجيل</h2>
+<p>شغّل التسجيل وحدد لكل مشهد ثانية البداية والنهاية. زر 📍 يأخذ الوقت الحالي من المشغل. بداية كل مشهد مربوطة بنهاية اللي قبله، والمدة = النهاية − البداية.</p>
+<div class="syncPlayer">
+<button id="syncPlay" aria-label="تشغيل أو إيقاف التسجيل">▶︎</button>
+<input id="syncSeek" type="range" min="0" max="1000" value="0" aria-label="التنقل في التسجيل">
+<output id="syncTime">0.0 / 0.0</output>
+</div>
+<div id="syncRows"></div>
+<p id="syncState" role="status"></p>
+<div class="actions">
+<button id="syncApply" class="syncNext">تطبيق المدد</button>
+<button id="syncCancel">إلغاء</button>
+</div>
+</dialog>
+<dialog id="projectDialog">
+<form method="dialog">
+<button class="close">إغلاق</button>
+</form>
+<h2>ملف المشروع</h2>
+<label>اسم المشروع<input id="projectName" maxlength="100">
+</label>
+<p>يُحفظ المشروع تلقائيًا في هذا المتصفح. لنقله إلى جهاز آخر، نزّل نسخة تشمل الصور والتسجيل والإعدادات.</p>
+<div class="actions">
+<button id="newProject">مشروع جديد</button>
+<button id="backup">تنزيل نسخة المشروع</button>
+<button id="restore">فتح نسخة محفوظة</button>
+</div>
+<section class="recoverySection" aria-labelledby="installHeading">
+<h3 id="installHeading">التطبيق على جهازك</h3>
+<p id="offlineState" role="status">جارٍ تجهيز ملفات العمل دون إنترنت…</p>
+<p>يمكن تثبيت نسخة المتصفح على الأجهزة التي تدعم ذلك، دون تحويلها إلى إصدار APK أو EXE. الحفظ مرتبط ببيانات المتصفح، وليس نسخة احتياطية.</p>
+<button id="installApp" type="button" hidden>تثبيت رَسم على الجهاز</button>
+<div id="iosInstallHelp" class="iosInstallHelp" tabindex="-1" hidden>
+<h3>التثبيت على iPhone وiPad</h3>
+<ol>
+<li>نزّل نسخة <bdi>.rasm</bdi> من مشروعك قبل التثبيت.</li>
+<li>افتح رابط رَسم في <bdi>Safari</bdi>، وليس المتصفح الداخلي لتطبيق المراسلة.</li>
+<li>افتح زر المشاركة، أو قائمة الصفحة ثم «مشاركة».</li>
+<li>اختر «إضافة إلى الشاشة الرئيسية» (<bdi>Add to Home Screen</bdi>). إن لم يظهر، ابحث عنه في «تعديل الإجراءات».</li>
+<li>فعّل «فتح كتطبيق ويب» (<bdi>Open as Web App</bdi>) إذا ظهر، ثم اضغط «إضافة».</li>
+<li>افتح أيقونة رَسم وانتظر تأكيد الجاهزية دون إنترنت. افتح نسخة مشروعك إذا لم يظهر، ولا تحذف النسخة الأصلية قبل التأكد.</li>
+</ol>
+<p>أبقِ التطبيق مفتوحًا والشاشة نشطة أثناء التحليل أو التصدير. التثبيت لا يضيف دعمًا لصيغ الفيديو التي لا يدعمها جهازك.</p>
+</div>
+<button id="protectStorage" type="button" hidden>طلب الاحتفاظ بالحفظ المحلي</button>
+<p id="storageState" role="status">قد يحذف النظام بيانات الموقع عند نقص المساحة، حتى بعد التثبيت. احتفظ بنسخة مشروع خارج المتصفح.</p>
+</section>
+<section id="recoverySection" class="recoverySection" hidden>
+<h3>مشروعات سابقة ونسخ مستردة</h3>
+<p>مشروعات احتُفظ بها عند بدء مشروع جديد أو عند تعذّر استعادة نسخة. يمكنك فتحها أو تنزيلها.</p>
+<div id="recoveredItems">
+</div>
+</section>
+<input id="projectInput" type="file" accept=".rasm,application/json" hidden>
+</dialog>
+<script src="reliability.js">
+</script>
+<script src="timeline.js">
+</script>
+<script src="export.js">
+</script>
+<script src="vendor/paper-core.js">
+</script>
+<script src="engine-v2.js">
+</script>
+<script src="editor-core.js">
+</script>
+<script src="motion.js">
+</script>
+<script src="engine.js">
+</script>
+<script src="offline-export.js">
+</script>
+<script src="live-export.js">
+</script>
+<script src="delivery.js"></script>
+<script src="app.js">
+</script>
+<script src="preview-audio.js"></script>
+<script src="project.js">
+</script>
+<script src="sync-audio.js">
+</script>
+<script src="zones.js">
+</script>
+<script src="elements.js"></script>
+<script src="interface.js">
+</script>
+<script src="story-launcher.js"></script>
+<script src="brain.js"></script>
+<script src="brain-ui.js"></script>
+<script src="brain-draw.js"></script>
+<script src="pwa.js"></script>
+</html>

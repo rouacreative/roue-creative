@@ -1,0 +1,15 @@
+.brainFab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:60;background:linear-gradient(135deg,#6544ca,#a46bf0)!important;color:#fff!important;border:0!important;border-radius:26px!important;padding:12px 18px!important;font-weight:800;box-shadow:0 8px 26px rgba(101,68,202,.55);cursor:pointer;font-size:15px}
+.brainPanel{position:fixed;inset-inline-end:16px;bottom:16px;z-index:61;width:min(360px,calc(100vw - 24px));max-height:min(520px,calc(100vh - 90px));display:flex;flex-direction:column;background:#1b1832;color:#f1edfc;border:1px solid #6544ca;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);font:14px/1.5 Rasm,Tahoma,sans-serif;overflow:hidden}
+.brainPanel[hidden]{display:none}
+.bHead{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #35306a;background:#241f4a}.bHead b{flex:1}
+.bMode{color:#f5b83d;font-size:11px}
+.bHead button{background:transparent;border:0;color:#fff;cursor:pointer;font-size:16px}
+.bLog{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:140px}
+.bMsg{padding:8px 12px;border-radius:14px;max-width:88%;white-space:pre-wrap}
+.bMsg.bot{background:#2d2760;align-self:flex-start}.bMsg.me{background:#6544ca;align-self:flex-end}
+.bChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.bChips button{background:#120f26;color:#d8d2ff;border:1px solid #433b7a;border-radius:16px;padding:3px 10px;font-size:12px;cursor:pointer}
+.bForm{display:flex;gap:6px;padding:10px;border-top:1px solid #35306a}
+.bForm input{flex:1;background:#120f26;color:#fff;border:1px solid #433b7a;border-radius:10px;padding:8px 10px;min-width:0;font:inherit}
+.bGo{background:#f5b83d!important;color:#25233e!important;border:0!important;border-radius:10px!important;padding:6px 14px!important;font-weight:800;cursor:pointer}
+@media(max-width:700px){.brainFab{bottom:84px}.brainPanel{bottom:8px}}

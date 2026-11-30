@@ -1,0 +1,62 @@
+body{height:100vh;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button{cursor:pointer;background:#2a2550;border:1px solid #433b7a;border-radius:8px;font-weight:700;font-size:13px;padding:6px 12px;touch-action:manipulation}
+button:hover:enabled{background:#3b3375;border-color:#a18dd4}button:disabled{opacity:.5}
+.primary{background:linear-gradient(135deg,#6544ca,#a46bf0)!important;border-color:transparent!important;color:#fff}
+.danger{color:#ff9bb0}
+:focus-visible{outline:3px solid #ab8ef6;outline-offset:2px}
+.mTop{display:flex;align-items:center;gap:12px;padding:8px 18px;background:var(--night2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mTop .logo{display:flex;align-items:center;gap:8px;font-size:20px}.mTop .logo i{background:linear-gradient(135deg,#f5b83d,#ef8a3d);color:#25233e;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal}
+.home{color:#d8cafa;text-decoration:none;font-size:14px;border:1px solid #433b7a;border-radius:8px;padding:4px 12px}.home:hover{background:#2a2550}
+.sp{flex:1}
+.tf{font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.tf select,.tf input{background:#120f26;border:1px solid #433b7a;border-radius:6px;padding:4px 6px;color:#fff;width:auto}.tf input{width:64px}
+.mApp{display:grid;grid-template-columns:300px 1fr 310px;min-height:0}
+.side{overflow:auto;padding:12px 14px;background:#17142f;min-height:0}
+.side.c1{border-inline-end:1px solid var(--line)}.side.c3{border-inline-start:1px solid var(--line)}
+.side h2{font-size:14px;margin:0 0 8px;color:#f5b83d}.side h2.lh{margin-top:16px}
+.center{display:grid;grid-template-rows:1fr auto auto;min-width:0;min-height:0;position:relative}
+.stageWrap{display:grid;place-items:center;padding:16px;min-height:0;background:radial-gradient(#2a2550 1px,transparent 1.2px) 0 0/16px 16px,#100d24;overflow:hidden}
+#mBoard{max-width:100%;max-height:100%;background:#fff;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);touch-action:none;cursor:default}
+.transport{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--night2);border-top:1px solid var(--line)}
+#mPlay{width:44px;height:44px;border-radius:50%;font-size:18px;background:linear-gradient(135deg,#6544ca,#a46bf0);border:0}
+#mClock{font-variant-numeric:tabular-nums;direction:ltr;color:var(--dim)}
+.tlWrap{padding:6px 16px 12px;background:var(--night2);display:flex;flex-direction:column;gap:4px;max-height:200px}.tlWrap b{font-size:12px;color:var(--dim)}
+.exportBox{position:absolute;inset-inline:16px;bottom:200px;background:#241f4a;border:1px solid #6544ca;border-radius:14px;padding:12px;display:grid;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:420px;margin-inline:auto}
+.exportBox progress{width:100%}.exportBox video{width:100%;border-radius:8px;max-height:200px}
+.dl{text-decoration:none;text-align:center;padding:8px;border-radius:8px;font-weight:700}
+.exportBox select{background:#120f26;border:1px solid #433b7a;border-radius:6px;padding:4px}
+.mTabs{display:none}
+.mTpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.mTpl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:10px!important;border-radius:12px!important;background:linear-gradient(160deg,#2f2960,#241f4a)!important}
+.mTpl i{font-style:normal;font-size:22px;color:#f5b83d;line-height:1.2}.mTpl b{font-size:13px}.mTpl small{color:var(--dim);font-size:11px;line-height:1.35}
+.mRow{display:flex;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;margin-bottom:4px;background:#241f4a}
+.mRow.on{background:#4a3a9a;outline:1px solid #a18dd4}.mRow b{flex:1;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mRow button{padding:1px 7px}.mType{font-size:10.5px;background:#6544ca;border-radius:6px;padding:1px 6px}
+.mEmpty{color:var(--dim);padding:8px;font-size:13px}
+.mActions{display:flex;gap:6px;margin-bottom:8px}
+.mForm{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px}
+.mF{display:flex;flex-direction:column;gap:2px}.mF.wide{grid-column:1/-1}.mF span{color:var(--dim);font-size:11px}
+.mF input,.mF select,.mF textarea{background:#120f26;color:#fff;border:1px solid #433b7a;border-radius:6px;padding:4px 6px;font-size:12.5px;min-width:0;width:100%}
+.mF input[type=color]{padding:0;height:28px}.mF input[type=checkbox]{width:20px;height:20px}
+.mTL{position:relative;direction:ltr;overflow-y:auto;overflow-x:hidden;background:#120f26;border-radius:8px;min-height:60px;max-height:150px;cursor:pointer}
+.mRuler{position:sticky;top:0;height:18px;background:#201b3f;z-index:2;border-bottom:1px solid var(--line)}
+.mRuler i{position:absolute;top:2px;font-size:10px;color:var(--dim);font-style:normal;transform:translateX(-50%);padding-left:3px}
+.mTrack{position:relative;height:22px;border-bottom:1px solid #1d1940}
+.mBar{position:absolute;top:2px;height:18px;border-radius:6px;background:linear-gradient(90deg,#6544ca,#8e6bf0);display:flex;align-items:center;overflow:hidden;cursor:grab;touch-action:none}
+.mBar.on{background:linear-gradient(90deg,#f5b83d,#ef8a3d);color:#25233e}
+.mBar em{font-style:normal;font-size:10.5px;padding:0 10px;white-space:nowrap;pointer-events:none;flex:1;direction:rtl}
+.hdl{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize;background:rgba(255,255,255,.28)}.hdl.l{left:0}.hdl.r{right:0}
+.mHead{position:absolute;top:0;bottom:0;width:2px;background:#ff5d7a;pointer-events:none;z-index:3}
+#motionToast{position:fixed;inset-inline-start:50%;top:70px;transform:translateX(-50%) translateY(-10px);background:#f5b83d;color:#25233e;font-weight:800;border-radius:20px;padding:6px 16px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+#motionToast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+ body{height:auto;overflow:auto;display:block}
+ .mApp{display:flex;flex-direction:column}
+ .center{order:1;display:block}.stageWrap{height:42vh}.exportBox{position:static;max-width:none;margin:8px}
+ .mTabs{display:flex;gap:6px;padding:6px 10px;order:2;background:var(--night2)}.mTabs button{flex:1}
+ .side{order:3;border:0!important;display:none;max-height:none}
+ #mApp[data-tab=templates] .c1,#mApp[data-tab=layers] .c1,#mApp[data-tab=props] .c3{display:block}
+ #mApp[data-tab=templates] #mLayers,#mApp[data-tab=templates] .lh{display:none}
+ #mApp[data-tab=layers] #mTpls,#mApp[data-tab=layers] h2:first-child{display:none}
+ .mTop{gap:8px;padding:8px 10px}.mTop .logo{font-size:16px}.tf{font-size:11.5px}
+}

@@ -5,6 +5,7 @@ import { trSystem } from "./translate-prompt.js";
 import { PLAN_SYSTEM } from "./plan-prompt.js";
 import { handlePublic, handleAdmin } from "./site.js";
 import { handleChat, handleTelegram } from "./bot.js";
+import { handleBrain } from "./brain.js";
 import { handlePublish, advanceAll } from "./publish.js";
 
 const enc = new TextEncoder();
@@ -97,6 +98,8 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname;
     if (!p.startsWith("/api/")) return env.ASSETS ? env.ASSETS.fetch(req) : new Response("not found", { status: 404 });
+    // Studio assistant (Rasm tools at /studio/). Public with a rate limit; to gate behind login, check the session here first.
+    if (p === "/api/brain" && req.method === "POST") return handleBrain(req, env, json, (r, k, a, b) => rateLimited(r, k, a, b));
     if (p === "/api/chat" && req.method === "POST") return handleChat(req, env, neon(env.DATABASE_URL), json, (r, k, a, b) => rateLimited(r, k, a, b));
     if (p.startsWith("/api/telegram/") && req.method === "POST") return handleTelegram(req, env, neon(env.DATABASE_URL), json, p, ctx);
     // Public (no login): Arabic -> short English for the prompt tool. Uses the Workers AI binding "AI". Nothing is stored.
