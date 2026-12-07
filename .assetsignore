@@ -8,3 +8,6 @@ package-lock.json
 .assetsignore
 .gitignore
 README.md
+.dev.vars
+.wrangler
+*.tmp.mjs
